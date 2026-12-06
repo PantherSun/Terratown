@@ -76,7 +76,7 @@ input[type=range]{accent-color:#b8f3d0} .sc,.ck{background:rgba(218,255,238,.055
 <canvas id="c"></canvas>
 
 <div class="w" id="w-set" style="top:8px;left:8px"><div class="wh"><span>🗺️ World & Clocks</span><button class="mb">&lt;&lt;</button></div><div class="wb">
-<div class="ck"><div>📅 Day <span id="c-day">1</span> (<span id="c-sea">Spring</span>)</div><div>🕒 <span id="c-tim">08:00</span></div><div>☀️ Solar <span id="c-sol">52°</span></div><div>🌡️ Temp <span id="c-tmp">70°F</span></div><div>💨 Wind <span id="c-wnd">10km/h NE</span></div><div title="Precipitation rate, in inches per hour">🌧️ Precip <span id="c-prc">Dry · 0.00 in/hr</span></div><div>🌤️ Weather <span id="c-wthr">Fair</span></div><div>📍 Local <span id="c-local-weather">Loading…</span></div><div>⛰️ Elevation <span id="c-elev">—</span></div><div>💨 Local wind <span id="c-lwind">—</span></div><div>☁️ Clouds <span id="c-cld">Cumulus</span></div></div>
+<div class="ck"><div>📅 Day <span id="c-day">1</span> (<span id="c-sea">Spring</span>)</div><div>🕒 <span id="c-tim">08:00</span></div><div>☀️ Solar <span id="c-sol">52°</span></div><div>🌡️ Temp <span id="c-tmp">70°F</span></div><div>💨 Wind <span id="c-wnd">10km/h NE</span></div><div>🌧️ Precip <span id="c-prc">Dry</span></div><div>🌤️ Weather <span id="c-wthr">Fair</span></div><div>📍 Local <span id="c-local-weather">Loading…</span></div><div>⛰️ Elevation <span id="c-elev">—</span></div><div>💨 Local wind <span id="c-lwind">—</span></div><div>☁️ Clouds <span id="c-cld">Cumulus</span></div></div>
 <div class="r"><label><span>🌡️ Temperature Override</span><span id="v-temp">Auto</span></label><input type="range" id="s-temp" min="-20" max="45" value="18"><button class="b" id="b-temp-auto">🌡️ Use Auto Temperature</button></div>
 <div style="font-size:10px;color:#a7d18c;margin:0 0 6px">⏱️ World area: 1.5 × 1.5 km · 5 m per map pixel · 3 real minutes = 1 in-game day · seasons change every 3 days</div>
 <div class="r"><label><span>☀️ Sun Override</span><span id="v-sun">Auto</span></label><input type="range" id="s-sun" min="-1" max="100" value="-1"></div>
@@ -315,7 +315,7 @@ function getY(x,z){
   // low-frequency terrain happened to dip below the surrounding ground, making
   // the whole desert look partially buried. Blend the uplift smoothly at its edge.
   const desertCenter=biomeDefs.find(b=>b[0]==='SAND'),desertDistance=desertCenter?Math.hypot(x-desertCenter[1],z-desertCenter[2]):1e6;
-  if(desertDistance<58){const u=Math.max(0,1-desertDistance/58),blend=u*u*(3-2*u);h+=9.5*blend;}
+  if(desertDistance<48){const u=Math.max(0,1-desertDistance/48),blend=u*u*(3-2*u);h+=5.8*blend;}
   // Coastal low spots must never sit below the adjacent sea surface. Preserve inland relief,
   // but keep the terrain datum safely above the ocean water plane (-3.15).
   h=Math.max(h,-2.35);
@@ -1305,24 +1305,21 @@ const getBearChild=(g1,g2)=>SP.Bear.cb[`${g1}+${g2}`]||SP.Bear.cb[`${g2}+${g1}`]
 // Initial Spawn — yield between batches so the loading screen can update smoothly.
 const loadBar=document.getElementById('tl-bar'),loadPct=document.getElementById('tl-percent'),loadStatus=document.getElementById('tl-status');
 const setLoad=(pct,label)=>{if(loadBar)loadBar.style.width=pct+'%';if(loadPct)loadPct.textContent=Math.round(pct)+'%';if(loadStatus)loadStatus.textContent=label};
-// Yield to an actual browser paint between creation batches. setTimeout(0) can
-// schedule another heavy batch before the loading screen gets a chance to render.
-const yieldFrame=()=>new Promise(resolve=>requestAnimationFrame(()=>resolve()));
-async function spawnBatch(total,make,start,end,label,batchSize=4){let done=0;for(let i=0;i<total;i++){make(i);done++;if(done%batchSize===0){setLoad(start+(end-start)*done/total,label);await yieldFrame()}}setLoad(end,label);await yieldFrame()}
+const yieldFrame=()=>new Promise(resolve=>setTimeout(resolve,0));
+async function spawnBatch(total,make,start,end,label,batchSize=12){let done=0;for(let i=0;i<total;i++){make(i);done++;if(done%batchSize===0){setLoad(start+(end-start)*done/total,label);await yieldFrame()}}setLoad(end,label);await yieldFrame()}
 setLoad(8,'Preparing terrain & water…');await yieldFrame();
-await spawnBatch(48,()=>addGrass(rLand()),3,9,'Growing ground cover',3);
-await spawnBatch(16,()=>addSeaGrass(rPond()),9,13,'Planting aquatic grasses',2);
+await spawnBatch(48,()=>addGrass(rLand()),3,9,'Growing ground cover',6);
+await spawnBatch(16,()=>addSeaGrass(rPond()),9,13,'Planting aquatic grasses');
 // Starting ecosystem: diverse passive wildlife plus a rare predator population.
 const flowerJobs=biomeDefs.flatMap(b=>{const types=(BIOME_FLOWERS[b[0]]||Object.keys(FLW)).filter(tp=>FLW[tp]);return types.flatMap(tp=>Array.from({length:3},()=>()=>addFlower(tp,randomBiomePoint(b[0]))))});
-await spawnBatch(flowerJobs.length,i=>flowerJobs[i](),13,34,'Planting flowers',4);
+await spawnBatch(flowerJobs.length,i=>flowerJobs[i](),13,34,'Planting flowers',10);
 const cropJobs=Object.keys(FOOD).flatMap(tp=>Array.from({length:7},()=>()=>addCropArea(tp,randomFoodPoint(tp))));
-await spawnBatch(cropJobs.length,i=>cropJobs[i](),34,53,'Growing food fields',3);
+await spawnBatch(cropJobs.length,i=>cropJobs[i](),34,53,'Growing food fields',8);
 addNest(rLand());addNest(rLand());addInsect('Caterpillar',rLand());addInsect('Butterfly',rLand());
-await spawnBatch(58,()=>addTree(rLand()),53,60,'Growing forests',2);
-await spawnBatch(22,()=>addCactus(randomBiomePoint('SAND')),60,61,'Adding desert plants',2);
-const mountainGrassJobs=[];for(const peak of mountainPeaks){for(let j=0;j<10;j++){const a=j*Math.PI*2/10+Math.random()*.3,r=peak.r*(.78+Math.random()*1.75),x=peak.x+Math.cos(a)*r,z=peak.z+Math.sin(a)*r;if(onIsland(x,z)&&getY(x,z)<18)mountainGrassJobs.push(()=>addGrass(new T.Vector3(x,getY(x,z),z)));}}
-await spawnBatch(mountainGrassJobs.length,i=>mountainGrassJobs[i](),61,62,'Covering mountain slopes',2);
-await spawnBatch(110,()=>{const b=biomeDefs[Math.random()<.62?4:5],a=Math.random()*Math.PI*2,r=Math.random()*24,x=b[1]+Math.cos(a)*r,z=b[2]+Math.sin(a)*r;if(onIsland(x,z)&&Math.hypot(x-PC.x,z-PC.z)>PR+4)addFern(new T.Vector3(x,getY(x,z),z));},62,66,'Growing forest understory',2);
+await spawnBatch(58,()=>addTree(rLand()),53,62,'Growing forests',5);
+for(let i=0;i<22;i++){const p=randomBiomePoint('SAND');addCactus(p)}
+for(const peak of mountainPeaks){for(let j=0;j<10;j++){const a=j*Math.PI*2/10+Math.random()*.3,r=peak.r*(.78+Math.random()*1.75),x=peak.x+Math.cos(a)*r,z=peak.z+Math.sin(a)*r;if(onIsland(x,z)&&getY(x,z)<18)addGrass(new T.Vector3(x,getY(x,z),z));}}
+for(let i=0;i<110;i++){const b=biomeDefs[Math.random()<.62?4:5],a=Math.random()*Math.PI*2,r=Math.random()*24,x=b[1]+Math.cos(a)*r,z=b[2]+Math.sin(a)*r;if(onIsland(x,z)&&Math.hypot(x-PC.x,z-PC.z)>PR+4)addFern(new T.Vector3(x,getY(x,z),z));}
 for(let i=0;i<4;i++)addDen(rLand());for(let i=0;i<3;i++)addCave(rLand());
 // Fallen-log shelters and natural rock crevices are habitat features, not decorative clutter.
 function addLogShelter(p){if(!p||branches.length>260)return null;const g=new T.Group(),bark=new T.MeshStandardMaterial({color:0x59402b,roughness:1}),inner=new T.MeshStandardMaterial({color:0x211a14,roughness:1});const trunk=new T.Mesh(new T.CylinderGeometry(.22,.29,2.8,9),bark);trunk.rotation.z=Math.PI/2;trunk.position.y=.25;g.add(trunk);const hollow=new T.Mesh(new T.CylinderGeometry(.115,.115,2.84,8),inner);hollow.rotation.z=Math.PI/2;hollow.position.y=.27;g.add(hollow);g.position.set(p.x,getY(p.x,p.z),p.z);g.rotation.y=Math.random()*Math.PI;sc.add(g);const shelter={m:g,p:new T.Vector3(p.x,getY(p.x,p.z),p.z),kind:'log'};caves.push(shelter);return shelter;}
@@ -1333,8 +1330,8 @@ const passivePool=Object.keys(SP).filter(sp=>!SP[sp].prd),predatorPool=Object.ke
 const starterJobs=[...passivePool,...predatorPool].flatMap(sp=>Array.from({length:4},(_,i)=>()=>{const genes=SP[sp].b;const gender=i<2?'♂':'♀';addAnimal(sp,genes[Math.floor(Math.random()*genes.length)],null,8/24,`starter-${sp}`,gender)}));
 const passiveJobs=starterJobs.filter((_,i)=>!SP[[...passivePool,...predatorPool][Math.floor(i/4)]].prd);
 const predatorJobs=starterJobs.filter((_,i)=>SP[[...passivePool,...predatorPool][Math.floor(i/4)]].prd);
-await spawnBatch(passiveJobs.length,i=>passiveJobs[i](),66,83,'Bringing in balanced wildlife',1);
-await spawnBatch(predatorJobs.length,i=>predatorJobs[i](),83,98,'Adding balanced predators',1);
+await spawnBatch(passiveJobs.length,i=>passiveJobs[i](),62,83,'Bringing in balanced wildlife',4);
+await spawnBatch(predatorJobs.length,i=>predatorJobs[i](),83,98,'Adding balanced predators',4);
 setLoad(100,'Your world is ready!');applySeasonalChanges();lg('🌍 Biomes are thriving: each region grows its own plants and fruit.','lm');await yieldFrame();
 // Dismiss the loading overlay directly after initialization; this is independent of the render loop.
 {const overlay=document.getElementById('terr-loading');if(overlay){overlay.classList.add('done');setTimeout(()=>{if(overlay.classList.contains('done'))overlay.style.display='none';},750);}}
@@ -1387,7 +1384,7 @@ wikiArticles.push(
 {title:'Pinned animals & field news',icon:'⭐',tags:['pin','pinned','directory','news','tracking'],intro:'Pinning marks an individual as a favorite to make it easier to follow.',sections:[['Directory priority','Pinned animals appear before other entries in the Wildlife Directory.'],['Life updates','The pinned-animal news panel gathers status and event updates.'],['Inspector','Select an animal to review needs, health and behavior.']]},
 {title:'Map & scale',icon:'🗺️',tags:['map','scale','terrain','coordinates','boundary'],intro:'Terratown represents a 1.5 km by 1.5 km ecosystem at a five-metre map-pixel scale.',sections:[['Map dimensions','The map is 300 pixels in each direction, with each pixel representing five metres.'],['Terrain','Elevation, water, vegetation and biomes shape habitat.'],['Boundaries','Animals cannot leave the square simulation map.']]},
 {title:'Feelings & animal behavior',icon:'💚',tags:['feelings','mood','emotion','behavior','stress'],intro:'Terratown uses eight clear expressions to summarize each animal’s current emotional state.',sections:[['😃 Happy','Comfortable, healthy and satisfied.'],['😋 Enjoying food','Currently eating or especially satisfied by food.'],['😡 Angry','Aggressive or defensive behavior.'],['😭 Distressed','Severe unmet needs, injury or poor health.'],['😱 Afraid','Fleeing or reacting to an immediate threat.'],['😴 Sleepy','Needs rest or is sleeping.'],['🤩 Excited','High positive arousal, such as a major positive event.'],['😐 Neutral','No strong emotional signal; ordinary activity.']]},
-{title:'Precipitation & amounts',icon:'🌧️',tags:['precipitation','rainfall','snowfall','inches per hour','in/hr','weather','rain','snow'],intro:'Precipitation is measured as an amount per hour, making light and heavy weather easier to compare.',sections:[['Rainfall','The weather display reports an approximate precipitation rate in inches per hour (in/hr).'],['Snowfall','Snow accumulation depends on precipitation intensity and duration. Heavier snowfall builds a white ground cover faster.'],['Accumulation','Ground whitening is gradual rather than instantaneous; warm conditions and rain slowly melt accumulated snow.']]},
+{title:'Precipitation & amounts',icon:'🌧️',tags:['precipitation','rainfall','snowfall','mm/h','weather','rain','snow'],intro:'Precipitation is measured as an amount per hour, making light and heavy weather easier to compare.',sections:[['Rainfall','The weather display reports an approximate precipitation rate in millimetres per hour.'],['Snowfall','Snow accumulation depends on precipitation intensity and duration. Heavier snowfall builds a white ground cover faster.'],['Accumulation','Ground whitening is gradual rather than instantaneous; warm conditions and rain slowly melt accumulated snow.']]},
 {title:'Snow cover & accumulation',icon:'❄️',tags:['snow','snowpack','snow cover','winter','accumulation','melt'],intro:'Snow cover develops over time as snow falls and settles on the terrain.',sections:[['Gradual coverage','The ground does not turn white immediately when snow begins. Snowpack accumulates over time.'],['Intensity','Heavier snowfall accumulates more quickly than light flurries.'],['Melting','Rain and warmer temperatures gradually reduce the snowpack.']]},
 {title:'Field notes & observations',icon:'📝',tags:['notes','observations','research','journal'],intro:'Field notes help keep track of discoveries in a living ecosystem.',sections:[['Observation','Record unusual behavior, family relationships and habitat preferences.'],['Hypotheses','Write down what you think caused an event and compare later.'],['Session notes','The built-in notebook is a lightweight session workspace.']]}
 );
@@ -1841,7 +1838,7 @@ function tick(dt){
   document.getElementById('c-day').textContent=day;{const phase=((day-1)%3+wTime/24)/3,blend=T.MathUtils.smoothstep(phase,.70,1),next=SEASONS[(sIdx+1)%4];document.getElementById('c-sea').textContent=blend>.015?`${sea} → ${next} ${Math.round(blend*100)}%`:sea;}
   document.getElementById('c-tim').textContent=`${String(Math.floor(wTime)).padStart(2,'0')}:${String(Math.floor((wTime%1)*60)).padStart(2,'0')}`;
   document.getElementById('c-sol').textContent=`${Math.round(sunLvl*.9)}°`;document.getElementById('c-tmp').textContent=`${Math.round(tempF)}°F`;document.getElementById('c-tmp').title=`Regional temperature: ${Math.round(tempF)}°F at low elevation; colder with altitude`;
-  const windMph=Math.round(wSpd*.621371);window.__ttWindMph=windMph;window.__ttWindDir=wDir;document.getElementById('c-wnd').textContent=`${windMph} mph ${wDir}`;const precipInPerHour=precipRate/25.4;document.getElementById('c-prc').textContent=precipRate>0?`${precipType} · ${precipInPerHour.toFixed(2)} in/hr`:'Dry · 0.00 in/hr';
+  const windMph=Math.round(wSpd*.621371);window.__ttWindMph=windMph;window.__ttWindDir=wDir;document.getElementById('c-wnd').textContent=`${windMph} mph ${wDir}`;document.getElementById('c-prc').textContent=precipRate>0?`${precipType} · ${precipRate.toFixed(1)} mm/h`:'Dry · 0 mm/h';
   document.getElementById('c-wthr').textContent=(precipType!=='None'?precipType:weatherState)+(rainOvr>=0?' · override':'');const wn=document.getElementById('weather-now');if(wn){const local=localWeatherAt(scientist.p.x,scientist.p.z);const phrase=local.state==='Rain'||local.state==='Showers'?'Rain in '+local.climate.name:local.state==='Snow'||local.state==='Snow showers'?'Snow in '+local.climate.name:local.state==='Sunny & hot'?'Sunny & hot in '+local.climate.name:local.state+' in '+local.climate.name;wn.innerHTML='<b>'+phrase+'</b><p>'+Math.round(local.tempF)+'°F · local precipitation potential '+Math.round(local.wet)+'%</p><p>Global sky: '+weatherState+' · Wind '+windMph+' mph '+wDir+'</p><p>'+local.climate.name+' · '+(local.climate.elevation>11?'High alpine elevation':local.climate.key==='MUD PADDY'?'Warm, waterlogged lowland':local.climate.key==='SAND'||local.climate.key==='CANYON'?'Dry, heat-retaining terrain':'Regional microclimate')+'</p>';}
   const visibleTypes=cloudTypes.filter(t=>clouds.some(c=>c.visible&&c.userData.type===t));document.getElementById('c-cld').textContent=visibleTypes.length?visibleTypes.join(', '):'Clear';
 
@@ -2533,9 +2530,9 @@ function emergencyAnimalMotion(dt,nowMs){
       if(!a.__visualPos)a.__visualPos=a.p.clone();
       const visualGap=a.__visualPos.distanceTo(a.p);
       if(visualGap>9)a.__visualPos.copy(a.p);else a.__visualPos.lerp(a.p,1-Math.exp(-Math.max(.001,Math.min(.05,rawFrameDt))*16));
-      // Ground height is already resolved by the simulation/physics cadence.
-      // Do not ray-sample terrain again for every animal on every render frame:
-      // that duplicated collision work was a major source of frame-time spikes.
+      if((a.c?.mode==='land'||a.c?.mode==='amph')&&!a.swimming){
+        const visualSurface=sampleWalkSurface(a.__visualPos.x,a.__visualPos.z);if(visualSurface&&Number.isFinite(visualSurface.y))a.__visualPos.y=visualSurface.y+Math.max(.055,(a.c?.sz||.5)*.045);
+      }
       a.m.position.copy(a.__visualPos);
       // The attached selection hitbox follows the same grounded root as the rendered body.
       if(a.__turnTarget){const qAlpha=1-Math.exp(-Math.max(.001,rawFrameDt)*13);a.m.quaternion.slerp(a.__turnTarget,qAlpha);
