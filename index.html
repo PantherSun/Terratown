@@ -53,8 +53,8 @@ input[type=range]{accent-color:#b8f3d0} .sc,.ck{background:rgba(218,255,238,.055
 #large-tab-rail{position:fixed;left:8px;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;gap:5px;padding:6px;border:1px solid rgba(184,243,208,.16);border-radius:14px;background:rgba(5,18,17,.82);max-height:82vh;overflow:auto}
 #large-tab-rail button{width:42px;height:38px;border:1px solid rgba(184,243,208,.15);border-radius:10px;background:rgba(225,255,241,.06);color:#eafff2;font-size:17px;cursor:pointer}
 #large-tab-rail button.active{background:linear-gradient(135deg,#d4f58b,#9de6b9);color:#10251c;border-color:#e3ffc0}
-#large-tab-rail #research-map-toggle{width:40px;height:38px;font-size:17px;font-weight:750;white-space:nowrap;letter-spacing:0;padding:0}
-@media(max-width:600px){#large-tab-rail #research-map-toggle{width:38px;font-size:16px}}
+#large-tab-rail #research-map-toggle{width:142px;height:38px;font-size:11px;font-weight:750;white-space:nowrap;letter-spacing:.1px}
+@media(max-width:600px){#large-tab-rail #research-map-toggle{width:124px;font-size:10px}}
 .w.large-tab{display:none!important;left:62px!important;right:12px!important;top:12px!important;bottom:12px!important;width:min(390px,calc(100vw - 82px))!important;max-height:calc(100vh - 24px);z-index:25}
 .w.large-tab.active{display:block!important}.w.large-tab .wb{max-height:calc(100vh - 78px);overflow:auto}
 @media(max-width:600px){#large-tab-rail{left:4px;padding:4px;gap:3px}#large-tab-rail button{width:36px;height:34px;font-size:15px}.w.large-tab{left:48px!important;width:calc(100vw - 56px)!important;right:8px!important}}
@@ -75,10 +75,10 @@ input[type=range]{accent-color:#b8f3d0} .sc,.ck{background:rgba(218,255,238,.055
 </script>
 <canvas id="c"></canvas>
 
-<div class="w" id="w-set" style="top:8px;left:8px"><div class="wh"><span>🌤️ General & Clocks</span><button class="mb">&lt;&lt;</button></div><div class="wb">
-<div class="ck"><div>📅 Day <span id="c-day">1</span> (<span id="c-sea">Winter</span>)</div><div>🕒 <span id="c-tim">08:00</span></div><div>☀️ Solar <span id="c-sol">52°</span></div><div>🌡️ Local temp <span id="c-tmp">—</span></div><div>🌤️ Local weather <span id="c-wthr">Loading…</span></div><div>🌧️ Local precip <span id="c-prc">—</span></div><div>📍 Local conditions <span id="c-local-weather">Loading…</span></div><div>⛰️ Elevation <span id="c-elev">—</span></div><div>💨 Local wind <span id="c-lwind">—</span></div></div>
+<div class="w" id="w-set" style="top:8px;left:8px"><div class="wh"><span>🗺️ World & Clocks</span><button class="mb">&lt;&lt;</button></div><div class="wb">
+<div class="ck"><div>📅 Day <span id="c-day">1</span> (<span id="c-sea">Spring</span>)</div><div>🕒 <span id="c-tim">08:00</span></div><div>☀️ Solar <span id="c-sol">52°</span></div><div>🌡️ Temp <span id="c-tmp">70°F</span></div><div>💨 Wind <span id="c-wnd">10km/h NE</span></div><div>🌧️ Precip <span id="c-prc">Dry</span></div><div>🌤️ Weather <span id="c-wthr">Fair</span></div><div>📍 Local <span id="c-local-weather">Loading…</span></div><div>⛰️ Elevation <span id="c-elev">—</span></div><div>💨 Local wind <span id="c-lwind">—</span></div><div>☁️ Clouds <span id="c-cld">Cumulus</span></div></div>
 <div class="r"><label><span>🌡️ Temperature Override</span><span id="v-temp">Auto</span></label><input type="range" id="s-temp" min="-20" max="45" value="18"><button class="b" id="b-temp-auto">🌡️ Use Auto Temperature</button></div>
-<div style="font-size:10px;color:#a7d18c;margin:0 0 6px">⏱️ World area: 1.5 × 1.5 km · 5 m per map pixel · 3 real minutes = 1 in-game day · 12-day seasonal cycle</div>
+<div style="font-size:10px;color:#a7d18c;margin:0 0 6px">⏱️ World area: 1.5 × 1.5 km · 5 m per map pixel · 3 real minutes = 1 in-game day · seasons change every 3 days</div>
 <div class="r"><label><span>☀️ Sun Override</span><span id="v-sun">Auto</span></label><input type="range" id="s-sun" min="-1" max="100" value="-1"></div>
 <div class="r"><label><span>🌧️ Rain Override</span><span id="v-rain">Auto</span></label><input type="range" id="s-rain" min="-1" max="100" value="-1"></div>
 <div class="r"><label><span>⏩ Simulation speed</span><span id="v-spd">1.0x</span></label><input type="range" id="s-spd" min="0" max="4" step="0.5" value="1"></div>
@@ -105,7 +105,7 @@ input[type=range]{accent-color:#b8f3d0} .sc,.ck{background:rgba(218,255,238,.055
 <div class="br"><div class="bl"><span>⚡ Energy</span><span id="ve">100%</span></div><div class="bb"><div class="bf" id="be" style="background:#f9c74f;width:100%"></div></div></div>
 <div id="animal-physical-stats" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0 8px;color:#d8e8d9;font-size:10px"><span id="animal-age">Age: —</span><span id="animal-weight">Weight: —</span><span id="animal-speed">Speed: —</span></div>
 <div class="sc" style="margin:7px 0"><b>🧠 Field observations</b><div id="animal-generated-description" style="font-size:10px;line-height:1.45;margin-top:4px;color:#cce5d2">Select an animal to generate its field description.</div><div id="animal-memory-score" style="margin-top:5px;font-size:10px;color:#c7f36b">Memory score: —</div></div>
-<div class="sc" style="margin:7px 0"><b>🗣️ Scientist commands</b><div style="font-size:9px;color:#a8cbb7;margin:3px 0 6px">Orders guide the selected animal while survival emergencies can still take priority.</div><div class="g2"><button class="b animal-command" data-command="flee">🏃 Flee!</button><button class="b animal-command" data-command="sleep">💤 Sleep!</button><button class="b animal-command" data-command="eat">🍎 Eat!</button><button class="b animal-command" data-command="drink">💧 Drink!</button><button class="b animal-command" data-command="follow">🐾 Follow</button><button class="b animal-command" data-command="come">📍 Come here</button><button class="b animal-command" data-command="stay">🛑 Stay</button><button class="b animal-command" data-command="forage">🌿 Forage</button></div><div id="animal-command-status" style="font-size:9px;color:#b8f3d0;margin-top:5px">Select an animal to issue a command.</div></div>
+<div class="sc" style="margin:7px 0"><b>🗣️ Scientist commands</b><div style="font-size:9px;color:#a8cbb7;margin:3px 0 6px">Commands are immediate. Repetition improves learned response.</div><div class="g2"><button class="b animal-command" data-command="flee">🏃 Flee!</button><button class="b animal-command" data-command="sleep">💤 Sleep!</button><button class="b animal-command" data-command="eat">🍎 Eat!</button><button class="b animal-command" data-command="drink">💧 Drink!</button></div><div id="animal-command-status" style="font-size:9px;color:#b8f3d0;margin-top:5px">Select an animal to issue a command.</div></div>
 <div class="br"><div class="bl"><span>❤️ Health</span><span id="vh">100%</span></div><div class="bb"><div class="bf" id="bh" style="background:#ff4d6d;width:100%"></div></div></div>
 <div class="br"><div class="bl"><span>🍖 Hunger</span><span id="vu">0%</span></div><div class="bb"><div class="bf" id="bu" style="background:#b08968;width:0%"></div></div></div>
 <div class="br"><div class="bl"><span>💧 Thirst</span><span id="vt">0%</span></div><div class="bb"><div class="bf" id="bt" style="background:#4ea8de;width:0%"></div></div></div>
@@ -119,7 +119,7 @@ input[type=range]{accent-color:#b8f3d0} .sc,.ck{background:rgba(218,255,238,.055
 
 <div class="w" id="w-wiki" style="top:420px;right:8px;width:300px"><div class="wh"><span>📖 Terratown Wiki</span><button class="mb">&lt;&lt;</button></div><div class="wb" id="wiki-content" style="max-height:58vh"><div style="color:#b8f3d0;font-weight:700;margin-bottom:4px">Field guide · Search articles, concepts & tags</div><input id="wiki-search" type="search" placeholder="Search articles or tags…" autocomplete="off"><div id="wiki-results"></div><div id="wiki-article" style="display:none"></div></div></div>
 <div class="w" id="w-settings" style="top:215px;left:265px;width:245px"><div class="wh"><span>⚙️ Simulation Settings</span><button class="mb">&lt;&lt;</button></div><div class="wb">
-
+<div class="settings-line"><span>🧭 Large tabs & launcher</span><input id="large-tabs-toggle" type="checkbox" checked></div>
 <div class="settings-line"><span>🗺️ Research map enabled</span><input id="research-map-enabled-toggle" type="checkbox" checked></div>
 <div class="settings-line"><span>🗺️ Wildlife map inset</span><input id="map-inset-toggle" type="checkbox"></div>
 <div class="settings-line"><span>📈 FPS counter</span><input id="fps-toggle" type="checkbox"></div>
@@ -151,8 +151,8 @@ input[type=range]{accent-color:#b8f3d0} .sc,.ck{background:rgba(218,255,238,.055
 
 <div id="scientist-joystick" aria-label="Scientist movement joystick"><div id="scientist-stick"></div></div>
 <div id="target-accuracy" title="Measured render rate compared with your selected frame-rate target" style="position:fixed;right:8px;top:8px;z-index:31;padding:4px 7px;border:1px solid rgba(184,243,208,.22);border-radius:8px;background:rgba(4,17,17,.88);color:#b8f3d0;font:9px ui-monospace,monospace;display:none;pointer-events:none;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">🎯 —%</div>
-<div class="w" id="w-map" style="top:8px;right:8px;width:min(560px,calc(100vw - 24px))"><div class="wh"><span>🗺️ Research map</span><button class="mb" id="research-map-close">&lt;&lt;</button></div><div class="wb"><div class="settings-line"><label for="field-map-layer">Research mode</label><select id="field-map-layer"><option value="simple">Simple · Biomes & water</option><option value="terrain">Terrain · Live surface</option><option value="temperature">Temperature · °F</option><option value="precipitation">Precipitation · Type & intensity</option><option value="clouds">Clouds · Cover</option><option value="biological">Biological Health</option><option value="biodiversity">Biodiversity</option><option value="wind">Wind speed · mph</option></select></div><canvas id="field-map-canvas" width="720" height="560" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(184,243,208,.2);background:#173c4a"></canvas><div id="field-map-legend" style="font-size:10px;color:#b8f3d0;margin-top:7px">Simple map · Scientist marker only</div><div id="field-map-scale" style="margin-top:6px"></div><p style="font-size:10px;color:#9fc2ae;margin-top:6px">Local conditions are sampled across the world. Terrain imagery refreshes every 10 seconds; weather and ecology layers update continuously.</p></div></div>
-<div id="large-tab-rail" aria-label="Main tabs"><button id="research-map-toggle" type="button" title="Toggle Research map" aria-label="Research map">🗺️</button><button title="General" aria-label="General" data-tab="w-set">🌤️</button><button title="Population graph" aria-label="Population graph" data-tab="w-grp">📊</button><button title="Wildlife directory" aria-label="Wildlife directory" data-tab="w-animals">🐾</button><button title="Family trees" aria-label="Family trees" data-tab="w-ped">🧬</button><button title="Animal inspector" aria-label="Animal inspector" data-tab="w-ins">🔎</button><button title="Terratown wiki" aria-label="Terratown wiki" data-tab="w-wiki">📖</button><button title="Simulation settings" aria-label="Simulation settings" data-tab="w-settings">⚙️</button><button title="Field notes" aria-label="Field notes" data-tab="w-notes">📝</button><button title="Pinned animal news" aria-label="Pinned animal news" data-tab="w-news">📰</button><button title="Weather news" aria-label="Weather news" data-tab="w-weather-news">🌦️</button><button title="Tutorial" aria-label="Tutorial" data-tab="w-tutorial">🎓</button><button title="Quizzes, facts & BioBlitz" aria-label="Quizzes, facts & BioBlitz" data-tab="w-fieldlab">🧪</button><button title="World activity" aria-label="World activity" data-tab="w-log">📜</button><button title="Achievements and Ecoscore" aria-label="Achievements and Ecoscore" data-tab="w-achievements">🏆</button></div>
+<div class="w" id="w-map" style="top:8px;right:8px;width:min(560px,calc(100vw - 24px))"><div class="wh"><span>🗺️ Research map</span><button class="mb" id="research-map-close">&lt;&lt;</button></div><div class="wb"><div class="settings-line"><label for="field-map-layer">Research mode</label><select id="field-map-layer"><option value="simple">Simple · Biomes & water</option><option value="terrain">Terrain · Live surface</option><option value="temperature">Temperature · °F</option><option value="precipitation">Precipitation · Type & intensity</option><option value="clouds">Clouds · Cover</option><option value="biological">Biological Health</option><option value="biodiversity">Biodiversity</option></select></div><canvas id="field-map-canvas" width="720" height="560" style="width:100%;height:auto;border-radius:10px;border:1px solid rgba(184,243,208,.2);background:#173c4a"></canvas><div id="field-map-legend" style="font-size:10px;color:#b8f3d0;margin-top:7px">Simple map · Yellow marker: scientist</div><p style="font-size:10px;color:#9fc2ae;margin-top:6px">Local conditions are sampled across the world. Terrain imagery refreshes every 10 seconds; weather and ecology layers update continuously.</p></div></div>
+<div id="large-tab-rail" aria-label="Main tabs"><button id="research-map-toggle" type="button" title="Toggle Research map" aria-label="Research map">🗺️ Research map</button><button title="World and clocks" aria-label="World and clocks" data-tab="w-set">🗺️</button><button title="Population graph" aria-label="Population graph" data-tab="w-grp">📊</button><button title="Wildlife directory" aria-label="Wildlife directory" data-tab="w-animals">🐾</button><button title="Family trees" aria-label="Family trees" data-tab="w-ped">🧬</button><button title="Animal inspector" aria-label="Animal inspector" data-tab="w-ins">🔎</button><button title="Terratown wiki" aria-label="Terratown wiki" data-tab="w-wiki">📖</button><button title="Simulation settings" aria-label="Simulation settings" data-tab="w-settings">⚙️</button><button title="Field notes" aria-label="Field notes" data-tab="w-notes">📝</button><button title="Pinned animal news" aria-label="Pinned animal news" data-tab="w-news">📰</button><button title="Weather news" aria-label="Weather news" data-tab="w-weather-news">🌦️</button><button title="Tutorial" aria-label="Tutorial" data-tab="w-tutorial">🎓</button><button title="Quizzes, facts & BioBlitz" aria-label="Quizzes, facts & BioBlitz" data-tab="w-fieldlab">🧪</button><button title="World activity" aria-label="World activity" data-tab="w-log">📜</button><button title="Achievements and Ecoscore" aria-label="Achievements and Ecoscore" data-tab="w-achievements">🏆</button></div>
 
 
 <div class="w" id="w-fieldlab" style="top:110px;right:8px;width:340px"><div class="wh"><span>🧪 Field Lab · Quizzes, Facts & BioBlitz</span><button class="mb">&lt;&lt;</button></div><div class="wb" style="max-height:72vh;overflow:auto"><div class="sc"><b>🧠 Wildlife quiz</b><p id="field-quiz-question">Choose a quiz to test your ecosystem knowledge.</p><div id="field-quiz-options"></div><div id="field-quiz-feedback" style="margin-top:6px;color:#b8f3d0"></div><button class="b" id="field-quiz-next">New question</button></div><div class="sc"><b>💡 Quick fact</b><p id="field-fact">Discover a fact about the living world.</p><button class="b" id="field-fact-next">Another fact</button></div><div class="sc"><b>🔎 BioBlitz</b><p>Count the species currently present in the simulation. A BioBlitz records biodiversity without disturbing the animals.</p><button class="b" id="field-bioblitz">Run BioBlitz</button><div id="field-bioblitz-result" style="margin-top:7px"></div></div></div></div>
@@ -163,7 +163,7 @@ import * as T from 'three';import {OrbitControls} from 'three/addons/controls/Or
 const mainTabIds=['w-map','w-set','w-grp','w-animals','w-ped','w-ins','w-wiki','w-settings','w-notes','w-news','w-weather-news','w-tutorial','w-fieldlab','w-log','w-achievements'];
 mainTabIds.forEach(id=>{const el=document.getElementById(id);if(el){el.classList.add('large-tab');el.classList.remove('active');}});
 function openMainTab(id){mainTabIds.filter(k=>k!=='w-map').forEach(k=>{const el=document.getElementById(k);if(el)el.classList.toggle('active',k===id);});if(id==='w-map')toggleResearchMap(true);document.querySelectorAll('#large-tab-rail button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
-
+const largeTabsToggle=document.getElementById('large-tabs-toggle');function setLargeTabsEnabled(on){document.body.classList.toggle('large-tabs-disabled',!on);const rail=document.getElementById('large-tab-rail');if(rail)rail.style.display=on?'flex':'none';if(!on){mainTabIds.forEach(k=>{const el=document.getElementById(k);if(el){el.classList.remove('large-tab','active');el.style.display='';}});}else{mainTabIds.forEach(k=>{const el=document.getElementById(k);if(el){el.classList.add('large-tab');el.style.display='';}});}}largeTabsToggle?.addEventListener('change',e=>setLargeTabsEnabled(!!e.target.checked));
 function toggleResearchMap(force){const panel=document.getElementById('w-map'),button=document.getElementById('research-map-toggle');if(!panel)return;const show=typeof force==='boolean'?force:!panel.classList.contains('active');if(show){mainTabIds.filter(k=>k!=='w-map').forEach(k=>document.getElementById(k)?.classList.remove('active'));panel.classList.add('active');}else panel.classList.remove('active');button?.classList.toggle('active',show);if(show)setTimeout(()=>drawFieldMap(performance.now(),true),0);}
 const researchMapEnabledToggle=document.getElementById('research-map-enabled-toggle'),researchMapButton=document.getElementById('research-map-toggle');function setResearchMapEnabled(enabled){if(researchMapButton)researchMapButton.style.display=enabled?'':'none';if(!enabled)toggleResearchMap(false);if(researchMapEnabledToggle)researchMapEnabledToggle.checked=enabled;}researchMapEnabledToggle?.addEventListener('change',e=>setResearchMapEnabled(!!e.target.checked));document.getElementById('research-map-toggle')?.addEventListener('click',()=>{if(researchMapEnabledToggle?.checked!==false)toggleResearchMap();});document.getElementById('research-map-close')?.addEventListener('click',()=>toggleResearchMap(false));
 
@@ -271,8 +271,6 @@ const FLW={
 };
 const FOOD={Carrot:{col:0xf28c28,kind:'root',diet:['Cow','Rabbit','Raccoon','Bear','Pig','Horse']},Apple:{col:0xd94343,kind:'tree',diet:['Cat','Dog','Fox','Raccoon','Bear','Cow','Pig','Horse']},Potato:{col:0xc7a36a,kind:'root',diet:['Cow','Chicken','Raccoon','Bear','Pig','Horse']},Wheat:{col:0xd9b44a,kind:'grain',diet:['Chicken','Cow','Mouse','Bear']},Watermelon:{col:0x2e9d50,kind:'vine',diet:['Cow','Dog','Fox','Raccoon','Bear']},Orange:{col:0xf28c28,kind:'tree',diet:['Cat','Dog','Raccoon','Bear','Cow','Pig','Horse']},Blueberry:{col:0x4267b2,kind:'bush',diet:['Fox','Raccoon','Bear','Chicken','Rabbit']},Raspberry:{col:0xd94b76,kind:'bush',diet:['Fox','Raccoon','Bear','Chicken','Rabbit']},Tomato:{col:0xe34b3f,kind:'vine',diet:['Cow','Dog','Fox','Raccoon','Bear']},Grapes:{col:0x7652a8,kind:'vine',diet:['Fox','Raccoon','Bear','Chicken','Rabbit']},Banana:{col:0xf4d35e,kind:'tree',diet:['Raccoon','Bear','Cow','Pig']},Strawberry:{col:0xe63946,kind:'bush',diet:['Fox','Raccoon','Bear','Chicken','Rabbit','Pig']}};
 const SEASONS=['Spring','Summer','Autumn','Winter'],DIRS=['N','NE','E','SE','S','SW','W','NW'];
-function seasonIndexForDay(d){const q=((d-1)%12+12)%12+1;return q<=3?3:q<=6?0:q<=9?1:2;}
-function seasonLabelForDay(d){const q=((d-1)%12+12)%12+1;if(q===3)return 'Winter / Spring';if(q===6)return 'Spring / Summer';if(q===9)return 'Summer / Autumn';if(q===12)return 'Autumn / Winter';return SEASONS[seasonIndexForDay(q)];}
 const unl={};for(const k in SP)unl[k]=new Set(SP[k].b);
 
 // Three.js Enlarged Terrain with Ups & Downs + Pond + Z-Fighting-Free Mountains
@@ -293,9 +291,9 @@ function onIsland(x,z){const px=(x/300+.5)*1200,py=(z/300+.5)*1200;let inside=fa
 function islandEdgeDistance(x,z){const px=(x/300+.5)*1200,py=(z/300+.5)*1200;let best=1e9;for(let i=0,j=ISLAND_OUTLINE.length-1;i<ISLAND_OUTLINE.length;j=i++){const a=ISLAND_OUTLINE[j],b=ISLAND_OUTLINE[i],dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/Math.max(1e-9,dx*dx+dy*dy))),d=Math.hypot(px-(a[0]+dx*t),py-(a[1]+dy*t));if(d<best)best=d;}return best*.25}
 // River centerlines are part of the terrain definition, not tubes laid over it.
 const RIVER_PATHS=[
-  {points:[[-48,-40],[-38,-28],[-20,-8],[2,18],[22,48],[42,82],[58,118],[72,151]],width:2.35,depth:.62},
-  {points:[[-48,-40],[-66,-48],[-88,-64],[-111,-84],[-132,-105],[-151,-126]],width:1.85,depth:.58},
-  {points:[[-48,-40],[-34,-57],[-22,-78],[-15,-103],[-20,-128],[-32,-151]],width:1.65,depth:.55}
+  {points:[[-48,-40],[-38,-28],[-20,-8],[2,18],[22,48],[42,82],[58,118],[72,151]],width:2.35,depth:1.85},
+  {points:[[-48,-40],[-66,-48],[-88,-64],[-111,-84],[-132,-105],[-151,-126]],width:1.85,depth:1.65},
+  {points:[[-48,-40],[-34,-57],[-22,-78],[-15,-103],[-20,-128],[-32,-151]],width:1.65,depth:1.5}
 ];
 const riverSegments=[];
 for(const river of RIVER_PATHS){for(let i=0;i<river.points.length-1;i++){const a=river.points[i],b=river.points[i+1],dx=b[0]-a[0],dz=b[1]-a[1];riverSegments.push({ax:a[0],az:a[1],dx,dz,len2:dx*dx+dz*dz,width:river.width,depth:river.depth})}}
@@ -307,51 +305,67 @@ for(let i=0;i<42;i++){
     if(onIsland(x,z)&&Math.hypot(x-PC.x,z-PC.z)>PR+13){mountainPeaks.push({x,z,h:5+Math.random()*15,r:7+Math.random()*9});break;}
   }
 }
-function heatDesertDistance(x,z){const ax=57,az=-47,bx=91,bz=-32,dx=bx-ax,dz=bz-az,t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));return Math.hypot(x-(ax+t*dx),z-(az+t*dz));}function heatDesertTransition(x,z){return heatDesertDistance(x,z)<24;}
 function getY(x,z){
   const dP=Math.hypot(x-PC.x,z-PC.z),rW=Math.hypot(x,z);
   let h=Math.sin(x*.032)*Math.cos(z*.029)*5.2+Math.sin(x*.071+z*.058)*2.1+Math.sin(x*.014-z*.019)*3.2;
   if(dP<PR+2.5){const t=Math.max(0,Math.min(1,(dP-(PR-1.5))/4));h=T.MathUtils.lerp(-1.4,h,t)}
+  const rv=riverDistance(x,z);if(rv.d<rv.width*1.8){const t=Math.max(0,Math.min(1,(rv.d-rv.width*.42)/(rv.width*1.38)));const smooth=t*t*(3-2*t);h-=rv.depth*(1-smooth)}
   for(const peak of mountainPeaks){const d=Math.hypot(x-peak.x,z-peak.z);if(d<peak.r*2.5){const q=d/peak.r;h+=peak.h*Math.exp(-q*q*1.15);}}
-  // River incision is applied after mountain elevation, so channels cannot ride over peaks.
-  const rv=riverDistance(x,z);if(rv.d<rv.width*2.4){const t=Math.max(0,Math.min(1,(rv.d-rv.width*.12)/(rv.width*2.28)));const smooth=t*t*(3-2*t);h-=rv.depth*.42*(1-smooth)}const hd=heatDesertDistance(x,z),blend=1-Math.max(0,Math.min(1,(hd-8)/22));const softened=blend*blend*(3-2*blend);h*=1-.18*softened;
+  // Coastal low spots must never sit below the adjacent sea surface. Preserve inland relief,
+  // but keep the terrain datum safely above the ocean water plane (-3.15).
+  h=Math.max(h,-2.35);
   // No artificial radial rim: the island outline defines the coast, not the square map corners.
   return h;
 }
 function waterBodyAt(x,z){for(const w of waterBodies){if(w.mud)continue;const dx=x-w.x,dz=z-w.z;if(w.irregular){const nx=dx/(w.r*1.02),nz=dz/(w.r*.78);if(nx*nx+nz*nz<.94)return w;}else if(Math.hypot(dx,dz)<w.r*.96)return w;}return null;}
+function openWaterAt(x,z){if(window.__ttIceActive&&!iceHoleAt(x,z))return null;const body=waterBodyAt(x,z);if(body)return body;const rv=riverDistance(x,z);if(rv.width>0&&rv.d<rv.width*.66)return {river:true,level:getY(x,z)+.16};return null;}
+function waterSurfaceAt(x,z,time=performance.now()*.001){const w=openWaterAt(x,z);if(!w)return null;return w.river?w.level:waterWaveHeight(w,x-w.x,z-w.z,time);}
 function iceHoleAt(x,z){return iceHoles.find(h=>Math.hypot(x-h.x,z-h.z)<h.r)||null;}
 function breakIceAt(body,x,z){if(!body||!window.__ttIceActive)return null;let h=iceHoleAt(x,z);if(!h){h={x,z,r:1.05,body,created:performance.now()};iceHoles.push(h);if(iceHoles.length>80)iceHoles.shift();const hole=new T.Mesh(new T.CircleGeometry(.68,24),new T.MeshPhysicalMaterial({color:0x238ca9,roughness:.18,transparent:true,opacity:.96,side:T.DoubleSide}));hole.rotation.x=-Math.PI/2;hole.position.set(x,body.level+.025,z);sc.add(hole);const ring=new T.Mesh(new T.TorusGeometry(.72,.045,6,20),new T.MeshBasicMaterial({color:0xe5fbff,transparent:true,opacity:.8}));ring.rotation.x=Math.PI/2;ring.position.set(x,body.level+.04,z);sc.add(ring);h.mesh=ring;h.waterMesh=hole;}return h;}
 function hasSolidGround(x,z){
   if(!onIsland(x,z))return false;
   return !!sampleWalkSurface(x,z);
 }
-function validPlantGround(x,z,clearance=2.25){
-  if(!Number.isFinite(x)||!Number.isFinite(z)||!onIsland(x,z)||Math.hypot(x-PC.x,z-PC.z)<=PR+1.5)return false;
-  if(waterBodyAt(x,z))return false;
-  const rv=riverDistance(x,z);if(rv.width>0&&rv.d<rv.width*.82+clearance)return false;
-  const face=sampleWalkSurface(x,z);return !!face&&Number.isFinite(face.y)&&face.normal.y>.58&&!iceFaceAt(x,z);
-}
 function canLandTraverse(x0,z0,x1,z1,a){
-  const dx=x1-x0,dz=z1-z0,horizontal=Math.hypot(dx,dz),radius=Math.max(.16,(a?.c?.sz||.5)*.34);
-  const samples=Math.max(2,Math.ceil(horizontal/.14));let lastSurface=sampleWalkSurface(x0,z0);if(!lastSurface||!hasSolidGround(x0,z0))return false;let lastY=lastSurface.y;
+  const dx=x1-x0,dz=z1-z0,horizontal=Math.hypot(dx,dz);
+  const radius=Math.max(.16,(a?.c?.sz||.5)*.34);
+  const samples=Math.max(2,Math.ceil(horizontal/.16));
+  let lastSurface=sampleWalkSurface(x0,z0);if(!lastSurface&&!openWaterAt(x0,z0))return false;let lastY=lastSurface?.y??(waterSurfaceAt(x0,z0)??getY(x0,z0));
+  if((!hasSolidGround(x0,z0)&&!openWaterAt(x0,z0))||!Number.isFinite(lastY))return false;
+  // Sweep the animal's footprint across every intermediate terrain sample. This
+  // prevents a fast step from tunnelling through a cliff or narrow obstacle.
   for(let i=1;i<=samples;i++){
-    const t=i/samples,x=x0+dx*t,z=z0+dz*t;if(!hasSolidGround(x,z))return false;
+    const t=i/samples,x=x0+dx*t,z=z0+dz*t;
+    const water=openWaterAt(x,z);if(water){lastY=waterSurfaceAt(x,z)??lastY;continue;}
+    if(!hasSolidGround(x,z))return false;
     const surface=sampleWalkSurface(x,z);if(!surface||!Number.isFinite(surface.y))return false;
-    const rv=riverDistance(x,z),riverZone=rv.width>0&&rv.d<rv.width*3.35,transition=heatDesertTransition(x,z);
-    const slopeLimit=riverZone?.08:transition?.27:(a?.sp==='Scientist'?.25:.5);
-    const climbGradient=riverZone?9.0:transition?3.4:(a?.sp==='Scientist'?2.8:1.8);
-    const segment=Math.max(.001,horizontal/samples),y=surface.y;
+    const y=surface.y,segment=Math.max(.001,horizontal/samples);
+    // Reject faces whose actual triangle normal is too steep for a land animal.
+    const slopeLimit=a?.sp==='Scientist'?0.25:0.5;
+    const climbGradient= a?.sp==='Scientist'?2.8:1.8;
     if(surface.normal.y<slopeLimit||Math.abs(y-lastY)/segment>climbGradient)return false;
     lastY=y;
-    if(horizontal>.0001&&!riverZone){
+    if(horizontal>.0001){
       const nx=-dz/horizontal,nz=dx/horizontal;
-      for(const side of [-1,1]){const sx=x+nx*radius*side,sz=z+nz*radius*side;if(!hasSolidGround(sx,sz))return false;const sf=sampleWalkSurface(sx,sz);if(!sf||!Number.isFinite(sf.y))return false;const sideRiver=riverDistance(sx,sz).d<riverDistance(sx,sz).width*3.35,sideLimit=sideRiver?.08:transition?.27:.5;if(sf.normal.y<sideLimit||Math.abs(sf.y-y)/radius>(sideRiver?9:transition?3.4:1.8))return false;}
+      for(const side of [-1,1]){
+        const sx=x+nx*radius*side,sz=z+nz*radius*side;
+        if(openWaterAt(sx,sz))continue;
+        if(!hasSolidGround(sx,sz))return false;
+        const sideSurface=sampleWalkSurface(sx,sz),sy=sideSurface?.y;
+        if(!sideSurface||!Number.isFinite(sy)||sideSurface.normal.y<slopeLimit||Math.abs(sy-y)/radius>(a?.sp==='Scientist'?2.8:1.8))return false;
+      }
     }
-    for(const mt of mountainColliders||[]){const rr=mt.r+radius,mx=x-mt.x,mz=z-mt.z;if(mx*mx+mz*mz<rr*rr)return false;}
+    for(const mt of mountainColliders||[]){
+      const rr=mt.r+radius;
+      const mx=x-mt.x,mz=z-mt.z;
+      if(mx*mx+mz*mz<rr*rr)return false;
+    }
   }
   return true;
 }
-// Biome region anchors and palette. Keep these declarations before biomeAt/climateAt use them.
+
+// Rolling Terrain Mesh (Vertex Colored for Elevation + Snow/Shoreline, Zero Z-Fighting)
+// Biome regions are mapped to the user's color key and placed to match the reference map.
 const biomeDefs=[
   ['PLAINS',0,-76,0xa4d48b],
   ['CANYON',57,-47,0xd96808],
@@ -420,7 +434,6 @@ function sampleTerrainY(x,z){const face=terrainFaceAt(x,z);return face?face.y:Na
 const terrainFaceCollider={mesh:gMesh,geometry:gGeo,trace:terrainFaceAt,collisionOnly:true};
 const iceFaceCollider={trace:iceFaceAt,collisionOnly:true};
 function sampleWalkSurface(x,z){return iceFaceCollider.trace(x,z)||terrainFaceCollider.trace(x,z);}
-function groundYAt(x,z){const face=sampleWalkSurface(x,z);return face&&Number.isFinite(face.y)?face.y:getY(x,z);}
 // Virtual asset packing: keep the same HTML/world data, but store the weather-restoration color cache at 8 bits/channel (75% less memory than Float32 backup data).
 const terrainBaseColors=new Uint8Array(cols.length);for(let i=0;i<cols.length;i++)terrainBaseColors[i]=Math.round(Math.max(0,Math.min(1,cols[i]))*255);let terrainSnow=0,terrainMountainSnow=0,terrainWet=0,terrainWeatherAccum=0,snowpack=0,precipAmountMm=0;
 const vertexClimate=new Array(posA.count),vertexSnow=new Float32Array(posA.count),vertexWet=new Float32Array(posA.count),snowWhite=new T.Color(0xf5fbff),wetDark=new T.Color(0x53645f),wetSheen=new T.Color(0x879b9a);
@@ -463,9 +476,9 @@ function buildWaterfalls(){
   for(const river of RIVER_PATHS){
     for(let si=0;si<river.points.length-1;si++){
       const a=river.points[si],b=river.points[si+1],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz)||1;
-      const samples=Math.max(8,Math.ceil(len*2));let prevX=a[0],prevZ=a[1],prevY=getY(prevX,prevZ)+.055;
+      const samples=Math.max(8,Math.ceil(len*2));let prevX=a[0],prevZ=a[1],prevY=getY(prevX,prevZ)-river.depth*.78;
       for(let k=1;k<=samples;k++){
-        const t=k/samples,x=T.MathUtils.lerp(a[0],b[0],t),z=T.MathUtils.lerp(a[1],b[1],t),bed=getY(x,z)+.055;
+        const t=k/samples,x=T.MathUtils.lerp(a[0],b[0],t),z=T.MathUtils.lerp(a[1],b[1],t),bed=getY(x,z)-river.depth*.78;
         const run=Math.hypot(x-prevX,z-prevZ),drop=prevY-bed,angle=Math.atan2(Math.abs(drop),Math.max(.0001,run));
         if(drop>0&&Math.tan(angle)>threshold){
           const sideX=-dz/len,sideZ=dx/len,w=river.width*.9,top=prevY+.04,bottom=bed+.04,h=Math.max(.35,top-bottom);
@@ -483,7 +496,7 @@ function animateWaterfalls(time){for(const w of waterfallMeshes){w.mesh.material
 // Food and flowers follow the mapped biomes.
 const BIOME_FOOD={PLAINS:['Carrot','Wheat','Strawberry','Watermelon'],CANYON:['Tomato','Grapes'],SAND:['Watermelon','Orange'],PLATEAU:['Potato','Wheat','Grapes'],FOREST:['Apple','Blueberry','Raspberry'],RAINFOREST:['Banana','Orange','Blueberry'],MOUNTAIN:['Potato','Blueberry'], 'MUD PADDY':['Carrot','Wheat'],SNOW:['Blueberry','Raspberry']};
 const BIOME_FLOWERS={PLAINS:['Daisy','Dandelion','Rose','Poppy'],CANYON:['Sunflower','Dandelion','Poppy'],SAND:['Sunflower'],PLATEAU:['Iris','Daisy','Hyacinth'],FOREST:['Rose','Violet','Iris','Hyacinth'],RAINFOREST:['Hibiscus','Violet','Hyacinth'],MOUNTAIN:['Iris','Poppy'], 'MUD PADDY':['Dandelion','Iris'],SNOW:['Violet','Daisy']};
-function randomBiomePoint(name){const b=biomeDefs.find(q=>q[0]===name)||biomeDefs[2];for(let i=0;i<35;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*25,x=b[1]+Math.cos(a)*r,z=b[2]+Math.sin(a)*r;if(validPlantGround(x,z,2.8))return new T.Vector3(x,groundYAt(x,z),z)}const fx=b[1]+10,fz=b[2]+10;return validPlantGround(fx,fz,2.8)?new T.Vector3(fx,groundYAt(fx,fz),fz):rLand()}
+function randomBiomePoint(name){const b=biomeDefs.find(q=>q[0]===name)||biomeDefs[2];for(let i=0;i<35;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*25,x=b[1]+Math.cos(a)*r,z=b[2]+Math.sin(a)*r;if(onIsland(x,z)&&Math.hypot(x-PC.x,z-PC.z)>PR+4&&riverDistance(x,z).d>3)return new T.Vector3(x,getY(x,z),z)}const fx=b[1]+10,fz=b[2]+10;return onIsland(fx,fz)?new T.Vector3(fx,getY(fx,fz),fz):rLand()}
 function randomFoodPoint(food){const names=Object.keys(BIOME_FOOD).filter(n=>BIOME_FOOD[n].includes(food));const name=names[Math.floor(Math.random()*names.length)]||'PLAINS';return randomBiomePoint(name)}
 for(const [name,x,z,col] of biomeDefs){const patch=new T.Mesh(new T.CircleGeometry(23,48),new T.MeshStandardMaterial({color:col,roughness:1,transparent:true,opacity:.18,depthWrite:false}));patch.rotation.x=-Math.PI/2;patch.position.set(x,getY(x,z)+.12,z);sc.add(patch);}
 // Shallow, swimmable wetland pools and muddy rolling patches.
@@ -516,7 +529,8 @@ const sleetPts=new T.Points(snowGeo,new T.PointsMaterial({color:0xd9f3ff,size:.3
 // Entities & State
 const MAX_ANIMALS=1024;const MAX_TREES=2048;const MAX_ENTITIES=8192;const turnHelper=new T.Object3D();
 let wTime=8.0,day=1,sIdx=3,sunOvr=-1,rainOvr=-1,tempOvr=null,spd=1,prdOn=1,sel=null,gFilt=null,gTimer=0,lastSeasonApplied=-1;
-let weatherState='Fair',weatherClock=0,weatherSpan=30+Math.random()*25,cloudCover=.24,weatherRain=0,weatherWind=0,precipType='None';const weatherHeadlines=[];let lastIceNews=false;function addWeatherHeadline(msg){weatherHeadlines.unshift({day,time:`Day ${day} · ${String(Math.floor(wTime)).padStart(2,'0')}:${String(Math.floor((wTime%1)*60)).padStart(2,'0')}`,msg});if(weatherHeadlines.length>24)weatherHeadlines.pop();const box=document.getElementById('weather-headlines');if(box)box.innerHTML=weatherHeadlines.map(h=>`<div class="sc"><small style="color:#9fc2ae">${h.time}</small><div>${h.msg}</div></div>`).join('');}
+let weatherState='Fair',weatherClock=0,weatherSpan=30+Math.random()*25,cloudCover=.24,weatherRain=0,weatherWind=0,precipType='None';const weatherHeadlines=[];let nextThunderStrike=3+Math.random()*5;const thunderMarkers=[];
+function addThunderStrike(){let p=null;for(let k=0;k<30;k++){const x=(Math.random()-.5)*250,z=(Math.random()-.5)*250;if(onIsland(x,z)){p={x,z};break;}}if(!p)return;const c=document.createElement('canvas');c.width=128;c.height=128;const cx=c.getContext('2d');cx.font='100px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.shadowColor='#fff36b';cx.shadowBlur=22;cx.fillText('⚡',64,67);const tex=new T.CanvasTexture(c),mat=new T.SpriteMaterial({map:tex,transparent:true,depthWrite:false});const marker=new T.Sprite(mat);marker.position.set(p.x,getY(p.x,p.z)+5.5,p.z);marker.scale.set(3.2,3.2,1);sc.add(marker);thunderMarkers.push({marker,life:2.8});lg('⚡ Lightning strike!','lm');addWeatherHeadline('⚡ Lightning strike recorded on the research map.');}let lastIceNews=false;function addWeatherHeadline(msg){weatherHeadlines.unshift({day,time:`Day ${day} · ${String(Math.floor(wTime)).padStart(2,'0')}:${String(Math.floor((wTime%1)*60)).padStart(2,'0')}`,msg});if(weatherHeadlines.length>24)weatherHeadlines.pop();const box=document.getElementById('weather-headlines');if(box)box.innerHTML=weatherHeadlines.map(h=>`<div class="sc"><small style="color:#9fc2ae">${h.time}</small><div>${h.msg}</div></div>`).join('');}
 let wildFoodSpawnClock=0,wildFoodSpawnNext=180+Math.random()*120;
 // Circadian activity multiplier used by the animal steering loop.
 function dayActivity(a){const night=wTime<5.5||wTime>19.5;return a?.adapt?.nightActive?(night?1:.58):(night?.48:1)}
@@ -537,7 +551,7 @@ function animalCall(a){
   }catch(e){}
 }
 document.addEventListener('pointerdown',()=>{if(voiceAudio&&voiceAudio.state==='suspended')voiceAudio.resume()},{once:true});
-const rLand=()=>{for(let i=0;i<420;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*(WR-10),x=Math.cos(a)*r,z=Math.sin(a)*r;if(validPlantGround(x,z,2.6))return new T.Vector3(x,groundYAt(x,z),z)}for(let z=-110;z<=110;z+=5)for(let x=-110;x<=110;x+=5)if(validPlantGround(x,z,2.6))return new T.Vector3(x,groundYAt(x,z),z);return new T.Vector3(72,groundYAt(72,72),72)};
+const rLand=()=>{for(let i=0;i<40;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*(WR-10),x=Math.cos(a)*r,z=Math.sin(a)*r;if(onIsland(x,z)&&Math.hypot(x-PC.x,z-PC.z)>PR+1.3)return new T.Vector3(x,getY(x,z),z)}return new T.Vector3(10,getY(10,10),10)};
 // The scientist is an invulnerable, sleepless field avatar. WASD and the touch joystick share one input vector.
 const scientist={p:rLand(),heading:0,speed:0,move:new T.Vector2(),keys:new Set(),group:new T.Group(),target:new T.Vector3(),cameraReady:false};
 scientist.p.y=sampleTerrainY(scientist.p.x,scientist.p.z)+.02;scientist.group.position.copy(scientist.p);sc.add(scientist.group);
@@ -577,7 +591,7 @@ function familyWanderTarget(a){const anchor=a.homeAnchor||a.p,range=a.familyMode
 class MinHeap{constructor(){this.a=[]}push(v){const a=this.a;a.push(v);let i=a.length-1;while(i){const p=(i-1)>>1;if(a[p][0]<=v[0])break;a[i]=a[p];i=p}a[i]=v}pop(){const a=this.a;if(!a.length)return null;const top=a[0],v=a.pop();if(a.length){let i=0;while(true){let l=i*2+1,r=l+1,b=i;if(l<a.length&&a[l][0]<a[b][0])b=l;if(r<a.length&&a[r][0]<a[b][0])b=r;if(b===i)break;a[i]=a[b];i=b}a[i]=v}return top}get size(){return this.a.length}}
 const navCell=(x,z)=>`${Math.round(x)},${Math.round(z)}`,navXY=k=>k.split(',').map(Number);
 const navHeightCache=new Map();function navHeight(x,z){const k=navCell(x,z);let y=navHeightCache.get(k);if(y===undefined){y=getY(x,z);navHeightCache.set(k,y);if(navHeightCache.size>120000)navHeightCache.clear();}return y;}function navSlope(x,z){return Math.hypot(navHeight(x+1,z)-navHeight(x-1,z),navHeight(x,z+1)-navHeight(x,z-1))*.5;}
-function navWalkable(x,z,allowWater=false,animal=null){if(Math.abs(x)>WR-3||Math.abs(z)>WR-3)return false;if(allowWater)return true;if(!onIsland(x,z)||Math.hypot(x-PC.x,z-PC.z)<=PR+.5)return false;const wb=waterBodyAt(x,z);if(wb&&!window.__ttIceActive)return false;const slope=navSlope(x,z),rv=riverDistance(x,z),ford=rv.width>0&&rv.d<rv.width*3.35,transition=heatDesertTransition(x,z);const limit=ford?8.5:transition?3.5:(animal?.sp==='Cow'?1.05:animal?.sp==='Sheep'||animal?.sp==='Deer'||animal?.sp==='Horse'?1.55:animal?.sp==='Pig'?1.9:2.35);return slope<limit;}
+function navWalkable(x,z,allowWater=false,animal=null){if(Math.abs(x)>WR-3||Math.abs(z)>WR-3)return false;if(allowWater)return true;if(!onIsland(x,z)||Math.hypot(x-PC.x,z-PC.z)<=PR+.5)return false;const wb=waterBodyAt(x,z),rv=riverDistance(x,z),inWater=!!wb||(rv.width>0&&rv.d<rv.width*.72);if(inWater&&!window.__ttIceActive)return true;const slope=navSlope(x,z);const limit=animal?.sp==='Cow'?1.05:animal?.sp==='Sheep'||animal?.sp==='Deer'||animal?.sp==='Horse'?1.55:animal?.sp==='Pig'?1.9:2.35;return slope<limit;}
 function bidirectionalDijkstra(start,target,allowWater=false,animal=null){
   let sx=Math.round(start.x),sz=Math.round(start.z),tx=Math.round(target.x),tz=Math.round(target.z);
   if(!navWalkable(tx,tz,allowWater,animal)){let best=null,bd=Infinity;for(let r=1;r<=48;r++)for(let k=0;k<24;k++){const a=k*Math.PI/12,x=tx+Math.round(Math.cos(a)*r),z=tz+Math.round(Math.sin(a)*r);if(navWalkable(x,z,false,animal)){const d=(x-tx)**2+(z-tz)**2;if(d<bd){bd=d;best=[x,z]}}}if(best){tx=best[0];tz=best[1]}}
@@ -602,7 +616,7 @@ const rPond=()=>{const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*(PR-
 const burstGeo=new T.SphereGeometry(.14,5,5),burstMaterials=new Map();const burst=(p,c,n=12)=>{const maxParticles=Math.max(24,Math.round(260-210*performanceCompression)),count=Math.max(1,Math.round(n*(1-.72*performanceCompression)));let m=burstMaterials.get(c);if(!m){m=new T.MeshBasicMaterial({color:c});burstMaterials.set(c,m)}while(prt.length+count>maxParticles&&prt.length){const old=prt.shift();if(old?.m)sc.remove(old.m)}for(let i=0;i<count;i++){const x=new T.Mesh(burstGeo,m);x.position.copy(p).add(new T.Vector3(0,.7,0));sc.add(x);prt.push({m:x,v:new T.Vector3((Math.random()-.5)*6,Math.random()*4+2,(Math.random()-.5)*6),l:.65})}};
 
 const grassBladeGeo=new T.ConeGeometry(.105,.78,5),grassMatA=new T.MeshStandardMaterial({color:0x3d7042,roughness:.88}),grassMatB=new T.MeshStandardMaterial({color:0x67934b,roughness:.9}),grassMatC=new T.MeshStandardMaterial({color:0x829f59,roughness:.9});let droughtStress=0,grassColorClock=0;const grassGreen=[new T.Color(0x3d7042),new T.Color(0x67934b),new T.Color(0x829f59)],grassDry=[new T.Color(0x987b43),new T.Color(0xb49a59),new T.Color(0xc7ad6b)];function updateGrassDrought(dt){grassColorClock+=dt;if(grassColorClock<4)return;const step=grassColorClock;grassColorClock=0;const heat=Math.max(0,Math.min(1,(regionalTempAt(0,0)-18)/22));const dryness=Math.max(0,Math.min(1,(48-rainLvl)/48));const target=Math.max(0,Math.min(1,dryness*.72+heat*.28));droughtStress+=(target-droughtStress)*(1-Math.exp(-step*.08));[grassMatA,grassMatB,grassMatC].forEach((m,i)=>m.color.copy(grassGreen[i]).lerp(grassDry[i],droughtStress));}
-function addGrass(p){if(grs.length>1200||!p||!validPlantGround(p.x,p.z,1.5))return null;const g=new T.Group(),edible=Math.random()<.48,height=edible?(1.22+Math.random()*.48):(.34+Math.random()*.28);for(let i=0;i<7;i++){const m=new T.Mesh(grassBladeGeo,[grassMatA,grassMatB,grassMatC][i%3]);const a=i*Math.PI*2/5,r=.12+Math.random()*.13;m.position.set(Math.cos(a)*r,height*.45+Math.random()*.06,Math.sin(a)*r);m.rotation.z=(Math.random()-.5)*.32;m.rotation.x=(Math.random()-.5)*.25;const sca=height*(.78+Math.random()*.24);m.scale.set(.7+Math.random()*.45,sca,.7+Math.random()*.45);g.add(m)}g.position.set(p.x,groundYAt(p.x,p.z),p.z);sc.add(g);grs.push({m:g,p:g.position,t:Math.random()*8,ph:Math.random()*Math.PI*2,amp:.13+Math.random()*.16,edible,height})}
+function addGrass(p){if(grs.length>1200)return;const g=new T.Group(),edible=Math.random()<.48,height=edible?(1.22+Math.random()*.48):(.34+Math.random()*.28);for(let i=0;i<7;i++){const m=new T.Mesh(grassBladeGeo,[grassMatA,grassMatB,grassMatC][i%3]);const a=i*Math.PI*2/5,r=.12+Math.random()*.13;m.position.set(Math.cos(a)*r,height*.45+Math.random()*.06,Math.sin(a)*r);m.rotation.z=(Math.random()-.5)*.32;m.rotation.x=(Math.random()-.5)*.25;const sca=height*(.78+Math.random()*.24);m.scale.set(.7+Math.random()*.45,sca,.7+Math.random()*.45);g.add(m)}g.position.set(p.x,getY(p.x,p.z),p.z);sc.add(g);grs.push({m:g,p:g.position,t:Math.random()*8,ph:Math.random()*Math.PI*2,amp:.13+Math.random()*.16,edible,height})}
 // Procedural broadleaf and conifer trees. Kept as one group per tree so they
 // participate in the same terrain placement, growth and seed-spread systems.
 const treeMaterials={
@@ -617,10 +631,10 @@ const treeMaterials={
   fruit:new T.MeshStandardMaterial({color:0xc94336,roughness:.62})
 };
 const treeTrunkGeo=new T.CylinderGeometry(.18,.34,1,7),treeBranchGeo=new T.CylinderGeometry(.055,.105,1,5),treeLeafGeo=new T.IcosahedronGeometry(1,1),treePineGeo=new T.ConeGeometry(1,1,8);
-const fallenBranchGeo=new T.CylinderGeometry(.045,.065,1.65,5),fallenBranchMat=new T.MeshStandardMaterial({color:0x765137,roughness:1});function addFallenBranch(p){if(!p||branches.length>=420||!hasSolidGround(p.x,p.z)||riverDistance(p.x,p.z).d<2)return null;const m=new T.Mesh(fallenBranchGeo,fallenBranchMat);m.position.set(p.x,groundYAt(p.x,p.z)+.09,p.z);m.rotation.set((Math.random()-.5)*.12,Math.random()*Math.PI,(Math.random()-.5)*.12);m.castShadow=false;m.receiveShadow=true;sc.add(m);const b={m,p:m.position.clone(),picked:false};branches.push(b);return b;}
+const fallenBranchGeo=new T.CylinderGeometry(.045,.065,1.65,5),fallenBranchMat=new T.MeshStandardMaterial({color:0x765137,roughness:1});function addFallenBranch(p){if(!p||branches.length>=420||!hasSolidGround(p.x,p.z)||riverDistance(p.x,p.z).d<2)return null;const m=new T.Mesh(fallenBranchGeo,fallenBranchMat);m.position.set(p.x,getY(p.x,p.z)+.09,p.z);m.rotation.set((Math.random()-.5)*.12,Math.random()*Math.PI,(Math.random()-.5)*.12);m.castShadow=false;m.receiveShadow=true;sc.add(m);const b={m,p:m.position.clone(),picked:false};branches.push(b);return b;}
 function addTree(p){
   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z)||trees.length>=MAX_TREES)return null;
-  if(!validPlantGround(p.x,p.z,3.0))return null;
+  if(!hasSolidGround(p.x,p.z)||riverDistance(p.x,p.z).d<2.8)return null;
   const biome=biomeAt(p.x,p.z);const treeType=biome==='RAINFOREST'?(Math.random()<.48?'rainforest':Math.random()<.55?'mangrove':'oak'):biome==='SWAMP'?'mangrove':biome==='SNOW'||biome==='MOUNTAIN'||biome==='PLATEAU'?'spruce':biome==='FOREST'?(['oak','birch','poplar'][Math.floor(Math.random()*3)]):(['oak','birch','poplar'][Math.floor(Math.random()*3)]);const isPine=treeType==='spruce';
   const tall=(biome==='RAINFOREST'?8.5:biome==='FOREST'?7.1:5.8)*(0.78+Math.random()*.48),spread=tall*.25;
   const g=new T.Group(),trunk=new T.Mesh(treeTrunkGeo,treeMaterials.bark);
@@ -643,20 +657,20 @@ function addTree(p){
   const fruitChoices=({FOREST:['Apple'],RAINFOREST:['Banana','Orange'],PLAINS:['Apple'],PLATEAU:['Apple']}[biome]||[]);
   const fruit=fruitChoices.length&&Math.random()<.62?fruitChoices[Math.floor(Math.random()*fruitChoices.length)]:null;
   g.userData.fruitMeshes=[];/* Fruit trees reproduce by dropping ground seeds, never instant canopy fruit. */
-  g.position.set(p.x,groundYAt(p.x,p.z),p.z);g.rotation.y=Math.random()*Math.PI*2;sc.add(g);
-  g.userData.deciduous=!isPine;g.userData.leafParts=isPine?[]:g.children.slice(5,13);for(let k=0;k<2;k++){const a=Math.random()*Math.PI*2,r=1.4+Math.random()*3;addFallenBranch(new T.Vector3(p.x+Math.cos(a)*r,0,p.z+Math.sin(a)*r));}const tree={m:g,p:new T.Vector3(p.x,groundYAt(p.x,p.z),p.z),biome,treeType,fruit,height:tall,fruitMeshes:g.userData.fruitMeshes||[],seedTimer:Math.random()*180,seedWait:240+Math.random()*120};trees.push(tree);return tree;
+  g.position.set(p.x,getY(p.x,p.z),p.z);g.rotation.y=Math.random()*Math.PI*2;sc.add(g);
+  g.userData.deciduous=!isPine;g.userData.leafParts=isPine?[]:g.children.slice(5,13);for(let k=0;k<2;k++){const a=Math.random()*Math.PI*2,r=1.4+Math.random()*3;addFallenBranch(new T.Vector3(p.x+Math.cos(a)*r,0,p.z+Math.sin(a)*r));}const tree={m:g,p:new T.Vector3(p.x,getY(p.x,p.z),p.z),biome,treeType,fruit,fruitMeshes:g.userData.fruitMeshes||[],seedTimer:Math.random()*180,seedWait:240+Math.random()*120};trees.push(tree);return tree;
 }
-function addSeaGrass(p){if(sgr.length>28||!p||window.__ttIceActive)return null;const aquatic=!!waterBodyAt(p.x,p.z)||Math.hypot(p.x-PC.x,p.z-PC.z)<PR-1;if(!aquatic)return null;const g=new T.Group();for(let i=0;i<3;i++){const b=new T.Mesh(new T.BoxGeometry(.07,.85,.03),new T.MeshStandardMaterial({color:0x2a9d8f}));b.position.set((i-1)*.1,.4,0);g.add(b)}g.position.set(p.x,groundYAt(p.x,p.z)+.03,p.z);sc.add(g);sgr.push({m:g,p:g.position,t:Math.random()*9,ph:Math.random()*6});return g}
-function addFern(p){if(ferns.length>=700||!p||!validPlantGround(p.x,p.z,1.7))return null;const g=new T.Group(),stemMat=new T.MeshStandardMaterial({color:0x527c3e,roughness:.95}),leafMat=new T.MeshStandardMaterial({color:Math.random()<.5?0x397b43:0x4e9651,roughness:.92,side:T.DoubleSide});
+function addSeaGrass(p){if(sgr.length>28)return;const g=new T.Group();for(let i=0;i<3;i++){const b=new T.Mesh(new T.BoxGeometry(.07,.85,.03),new T.MeshStandardMaterial({color:0x2a9d8f}));b.position.set((i-1)*.1,.4,0);g.add(b)}g.position.set(p.x,-.95,p.z);sc.add(g);sgr.push({m:g,p:g.position,t:Math.random()*9,ph:Math.random()*6})}
+function addFern(p){if(ferns.length>=700||!p)return null;const g=new T.Group(),stemMat=new T.MeshStandardMaterial({color:0x527c3e,roughness:.95}),leafMat=new T.MeshStandardMaterial({color:Math.random()<.5?0x397b43:0x4e9651,roughness:.92,side:T.DoubleSide});
   for(let f=0;f<5;f++){const a=f*Math.PI*2/5,frond=new T.Group();const rachis=new T.Mesh(new T.CylinderGeometry(.018,.028,.95,5),stemMat);rachis.position.y=.48;rachis.rotation.z=-.28;frond.add(rachis);
     for(let j=0;j<7;j++){const t=j/7,side=j%2?1:-1,leaf=new T.Mesh(new T.SphereGeometry(1,7,5),leafMat);leaf.scale.set(.055,.025,.16*(1-t*.55));leaf.position.set(side*(.06+t*.12),.22+t*.58,0);leaf.rotation.y=side*.45;frond.add(leaf);}
     frond.rotation.y=a;frond.rotation.z=(Math.random()-.5)*.22;g.add(frond);}
-  g.position.set(p.x,groundYAt(p.x,p.z),p.z);sc.add(g);ferns.push({m:g,p:g.position});return g;
+  g.position.set(p.x,getY(p.x,p.z),p.z);sc.add(g);ferns.push({m:g,p:g.position});return g;
 }
 function addDen(p){
   if(!p||!Number.isFinite(p.x)||!Number.isFinite(p.z)||dens.length>=180)return null;
   // A den is a shallow hollow in the ground surface, not a placed 3D prop.
-  const pos=gGeo.attributes.position,col=gGeo.attributes.color,baseY=groundYAt(p.x,p.z),radius=1.35;
+  const pos=gGeo.attributes.position,col=gGeo.attributes.color,baseY=getY(p.x,p.z),radius=1.35;
   for(let i=0;i<pos.count;i++){const dx=pos.getX(i)-p.x,dz=pos.getZ(i)-p.z,d=Math.hypot(dx,dz);if(d>radius)continue;const t=1-d/radius;pos.setY(i,pos.getY(i)-.16*t*t);const shade=new T.Color(0x594b39),old=new T.Color(col.getX(i),col.getY(i),col.getZ(i));old.lerp(shade,.24*t);col.setXYZ(i,old.r,old.g,old.b);}
   pos.needsUpdate=true;col.needsUpdate=true;gGeo.computeVertexNormals();
   const den={m:null,p:new T.Vector3(p.x,baseY,p.z),kind:'den'};dens.push(den);return den;
@@ -667,8 +681,8 @@ function addCave(p){
   const hill=new T.Mesh(new T.SphereGeometry(1,16,10),rock);hill.scale.set(1.65,.9,1.25);hill.position.y=.52;g.add(hill);
   const mouth=new T.Mesh(new T.SphereGeometry(1,14,10),inside);mouth.scale.set(.57,.57,.16);mouth.position.set(0,.27,1.12);g.add(mouth);
   const lip=new T.Mesh(new T.TorusGeometry(.49,.105,7,18,Math.PI),rock);lip.position.set(0,.28,1.13);g.add(lip);
-  g.position.set(p.x,groundYAt(p.x,p.z),p.z);g.rotation.y=Math.random()*Math.PI*2;sc.add(g);
-  const cave={m:g,p:new T.Vector3(p.x,groundYAt(p.x,p.z),p.z),kind:'cave'};caves.push(cave);return cave;
+  g.position.set(p.x,getY(p.x,p.z),p.z);g.rotation.y=Math.random()*Math.PI*2;sc.add(g);
+  const cave={m:g,p:new T.Vector3(p.x,getY(p.x,p.z),p.z),kind:'cave'};caves.push(cave);return cave;
 }
 function nearestShelter(p){
   const shelters=[...dens,...caves];
@@ -693,8 +707,8 @@ function addNest(p){
   lining.scale.set(1,.22,1);lining.position.y=.17;g.add(lining);
   const egg=new T.Mesh(new T.SphereGeometry(.115,12,9),new T.MeshStandardMaterial({color:0xe8dfc8,roughness:.72}));
   egg.scale.set(.82,1.18,.82);egg.position.set(0,.34,0);egg.visible=false;g.add(egg);
-  g.position.set(p.x,groundYAt(p.x,p.z)+.025,p.z);g.rotation.y=Math.random()*Math.PI*2;sc.add(g);
-  const nest={p:new T.Vector3(p.x,groundYAt(p.x,p.z),p.z),m:g,egg:0,t:0};nst.push(nest);return nest;
+  g.position.set(p.x,getY(p.x,p.z)+.025,p.z);g.rotation.y=Math.random()*Math.PI*2;sc.add(g);
+  const nest={p:new T.Vector3(p.x,getY(p.x,p.z),p.z),m:g,egg:0,t:0};nst.push(nest);return nest;
 }
 function layBirdEgg(sp,gn,p,familyId){
   if(!p||!['Chicken','Eagle','Hummingbird'].includes(sp))return null;
@@ -736,40 +750,25 @@ function addInsect(stage,p){
     g.userData.wings=wings;
     for(let i=0;i<3;i++){const antenna=new T.Mesh(new T.CylinderGeometry(.006,.009,.13,5),darkMat);antenna.position.set((i-1)*.035,.29,.19);antenna.rotation.z=(i-1)*.35;g.add(antenna)}
   }
-  g.position.set(p.x,groundYAt(p.x,p.z)+.08,p.z);sc.add(g);
-  const obj={st:stage,m:g,p:new T.Vector3(p.x,groundYAt(p.x,p.z)+.08,p.z),t:0,tg:rLand(),eat:0};ins.push(obj);return obj;
+  g.position.set(p.x,getY(p.x,p.z)+.08,p.z);sc.add(g);
+  const obj={st:stage,m:g,p:new T.Vector3(p.x,getY(p.x,p.z)+.08,p.z),t:0,tg:rLand(),eat:0};ins.push(obj);return obj;
 }
-function addFlower(tp,p){if(flw.length>=360)return null;const c=FLW[tp];if(!c||!p||!Number.isFinite(p.x)||!Number.isFinite(p.z)||!validPlantGround(p.x,p.z,1.6)){console.warn('Skipped invalid flower type or position:',tp);return null;}const g=new T.Group(),st=new T.Mesh(new T.CylinderGeometry(.025,.055,c.h,7),new T.MeshStandardMaterial({color:0x356b42,roughness:.94}));st.position.y=c.h/2;g.add(st);
+function addFlower(tp,p){if(flw.length>=360)return null;const c=FLW[tp];if(!c||!p||!Number.isFinite(p.x)||!Number.isFinite(p.z)){console.warn('Skipped invalid flower type or position:',tp);return null;}const g=new T.Group(),st=new T.Mesh(new T.CylinderGeometry(.025,.055,c.h,7),new T.MeshStandardMaterial({color:0x356b42,roughness:.94}));st.position.y=c.h/2;g.add(st);
   const petalMat=new T.MeshStandardMaterial({color:c.col,roughness:.78,side:T.DoubleSide}),centerMat=new T.MeshStandardMaterial({color:tp==='Daisy'||tp==='Sunflower'?0xd69a32:0x6b4930,roughness:.86});
   const petals=tp==='Sunflower'?16:tp==='Daisy'?12:tp==='Hibiscus'?5:tp==='Poppy'?6:tp==='Hyacinth'?28:7;
   for(let k=0;k<petals;k++){const a=k/petals*Math.PI*2,petal=new T.Mesh(new T.SphereGeometry(1,10,7),petalMat);if(tp==='Hyacinth'){const row=Math.floor(k/7),ang=(k%7)/7*Math.PI*2;petal.scale.set(.065,.065,.075);petal.position.set(Math.cos(ang)*(.075+row*.025),c.h*.58+row*.105,Math.sin(ang)*(.075+row*.025));}else{petal.scale.set(tp==='Poppy'?.145:.095,tp==='Poppy'?.055:.045,tp==='Sunflower'?.22:tp==='Poppy'?.16:.19);petal.position.set(Math.cos(a)*(tp==='Poppy'?.13:.17),c.h+(tp==='Poppy'?.015:0),Math.sin(a)*(tp==='Poppy'?.13:.17));}petal.rotation.y=-a;g.add(petal);}
   const hd=new T.Mesh(new T.SphereGeometry(.105,12,9),centerMat);hd.position.y=c.h+.015;g.add(hd);
   for(let k=0;k<2;k++){const leaf=new T.Mesh(new T.SphereGeometry(1,8,6),new T.MeshStandardMaterial({color:0x4d874b,roughness:.95}));leaf.scale.set(.17,.045,.075);leaf.position.set(k?-.12:.12,c.h*.48,.015);leaf.rotation.z=k?.45:-.45;g.add(leaf);}
-  g.position.set(p.x,groundYAt(p.x,p.z),p.z);sc.add(g);const flower={tp,c,m:g,p:g.position,t:Math.random()*6,seedWait:60+Math.random()*60,pollination:40,pollinationClock:0};flw.push(flower);return flower}
-function addCrop(tp,p,attachedTree=null){
- const d=FOOD[tp];if(!d||!p||!Number.isFinite(p.x)||!Number.isFinite(p.z))return null;
- if(attachedTree){if(!trees.includes(attachedTree)||!validPlantGround(attachedTree.p.x,attachedTree.p.z,2.8))return null;}
- else if(!validPlantGround(p.x,p.z,1.7))return null;
- const g=new T.Group(),green=new T.MeshStandardMaterial({color:0x477a39,roughness:.95}),fruitMat=new T.MeshStandardMaterial({color:d.col,roughness:.68});
- const geo=d.kind==='root'?new T.SphereGeometry(.20,10,8):new T.DodecahedronGeometry(.22,1);
- if(!attachedTree){const stem=new T.Mesh(new T.CylinderGeometry(.035,.055,.42,6),green);stem.position.y=.21;g.add(stem);for(const x of [-.24,.24]){const l=new T.Mesh(new T.SphereGeometry(.22,8,6),green);l.scale.set(1,.18,.5);l.position.set(x,.24,.02);g.add(l);}}
- const f=new T.Mesh(geo,fruitMat);f.position.y=attachedTree ? .45 : (d.kind==='root' ? .08 : .48);g.add(f);
- const groundY=groundYAt(p.x,p.z),py=attachedTree?groundY+Math.max(1.35,(attachedTree.height||5.8)*.40):groundY;
- g.position.set(p.x,py,p.z);sc.add(g);const o={tp,m:g,p:g.position,t:0,ripe:1,growth:1,seed:false,bitesLeft:['Apple','Orange','Banana','Blueberry','Raspberry','Grapes','Strawberry','Watermelon','Tomato'].includes(tp)?3:1,attachedTree:attachedTree||null};crops.push(o);return o;
-}
-function addFruitBlossom(foodType,tree=null,groundPoint=null){
- if(!FOOD[foodType]||flw.length>=360)return null;
- const base=tree?.p||groundPoint;if(!base||!validPlantGround(base.x,base.z,2.8))return null;
- const g=new T.Group(),petalMat=new T.MeshStandardMaterial({color:0xffdce8,roughness:.72}),centerMat=new T.MeshStandardMaterial({color:0xe8b84c,roughness:.8});
- for(let k=0;k<5;k++){const a=k*Math.PI*2/5,petal=new T.Mesh(new T.SphereGeometry(.105,8,6),petalMat);petal.scale.set(1,.38,1.35);petal.position.set(Math.cos(a)*.12,.22,Math.sin(a)*.12);petal.rotation.y=-a;g.add(petal);}
- const center=new T.Mesh(new T.SphereGeometry(.065,8,6),centerMat);center.position.y=.25;g.add(center);
- const y=tree?groundYAt(base.x,base.z)+Math.max(1.25,(tree.height||5.8)*.40 ):groundYAt(base.x,base.z);
- g.position.set(base.x,y,base.z);sc.add(g);
- const bloom={tp:foodType+' Blossom',m:g,p:g.position,t:0,fruitType:foodType,attachedTree:tree||null,ripen:105+Math.random()*95,pollination:0,pollinationClock:0};flw.push(bloom);return bloom;
+  g.position.set(p.x,getY(p.x,p.z),p.z);sc.add(g);flw.push({tp,c,m:g,p:g.position,t:Math.random()*6,seedWait:60+Math.random()*60,pollination:40,pollinationClock:0})}
+function addCrop(tp,p){
+ const d=FOOD[tp],g=new T.Group(),green=new T.MeshStandardMaterial({color:0x477a39,roughness:.95}),fruitMat=new T.MeshStandardMaterial({color:d.col,roughness:.68}),seedFruit=['Apple','Orange','Banana','Blueberry','Raspberry','Grapes','Strawberry','Watermelon','Tomato'].includes(tp);
+ if(seedFruit){const seed=new T.Mesh(new T.SphereGeometry(.075,8,6),new T.MeshStandardMaterial({color:0x6d5135,roughness:1}));seed.position.y=.012;seed.scale.set(.82,.34,.82);g.add(seed);}
+ else{const geo=d.kind==='root'?new T.SphereGeometry(.20,10,8):new T.DodecahedronGeometry(.22,1);const stem=new T.Mesh(new T.CylinderGeometry(.035,.055,.42,6),green);stem.position.y=.21;g.add(stem);for(const x of [-.24,.24]){const l=new T.Mesh(new T.SphereGeometry(.22,8,6),green);l.scale.set(1,.18,.5);l.position.set(x,.24,.02);g.add(l);}const f=new T.Mesh(geo,fruitMat);f.position.y=d.kind==='root'?.08:.48;g.add(f);}
+ g.position.set(p.x,getY(p.x,p.z),p.z);sc.add(g);const o={tp,m:g,p:g.position,t:0,ripe:seedFruit?0:1,growth:seedFruit?0:1,seed:seedFruit};crops.push(o);return o;
 }
 function matureFruitPlant(c){if(!c?.m||!c.seed)return;const d=FOOD[c.tp],green=new T.MeshStandardMaterial({color:0x477a39,roughness:.95}),fruitMat=new T.MeshStandardMaterial({color:d.col,roughness:.68});while(c.m.children.length){const child=c.m.children.pop();child.geometry?.dispose?.();}const stem=new T.Mesh(new T.CylinderGeometry(.035,.06,.62,7),green);stem.position.y=.31;c.m.add(stem);for(let k=0;k<4;k++){const leaf=new T.Mesh(new T.SphereGeometry(.23,9,7),green);leaf.scale.set(1,.20,.55);leaf.position.set(Math.cos(k*1.57)*.22,.28+k*.10,Math.sin(k*1.57)*.18);c.m.add(leaf);}const n=['Blueberry','Raspberry','Grapes','Strawberry'].includes(c.tp)?3:1;for(let k=0;k<n;k++){const f=new T.Mesh(new T.DodecahedronGeometry(.15,1),fruitMat);f.position.set((k-(n-1)/2)*.18,.62+(k%2)*.12,.04);c.m.add(f);}c.m.scale.setScalar(.35);c.seed=false;c.ripe=1;c.growth=1;}
 
-function addCactus(p){if(cacti.length>=48||!p||!validPlantGround(p.x,p.z,1.7))return null;const g=new T.Group(),mat=new T.MeshStandardMaterial({color:0x3e8750,roughness:.9});const stem=new T.Mesh(new T.CylinderGeometry(.22,.27,1.65,9),mat);stem.position.y=.83;g.add(stem);for(const side of [-1,1]){const arm=new T.Mesh(new T.CylinderGeometry(.095,.12,.72,8),mat);arm.position.set(side*.27,1.05,0);arm.rotation.z=-side*.48;g.add(arm);const tip=new T.Mesh(new T.CylinderGeometry(.09,.09,.38,8),mat);tip.position.set(side*.42,1.34,0);tip.rotation.z=side*.12;g.add(tip)}g.position.set(p.x,groundYAt(p.x,p.z),p.z);sc.add(g);cacti.push({m:g,p:g.position});return g}
+function addCactus(p){if(cacti.length>=48||!p)return null;const g=new T.Group(),mat=new T.MeshStandardMaterial({color:0x3e8750,roughness:.9});const stem=new T.Mesh(new T.CylinderGeometry(.22,.27,1.65,9),mat);stem.position.y=.83;g.add(stem);for(const side of [-1,1]){const arm=new T.Mesh(new T.CylinderGeometry(.095,.12,.72,8),mat);arm.position.set(side*.27,1.05,0);arm.rotation.z=-side*.48;g.add(arm);const tip=new T.Mesh(new T.CylinderGeometry(.09,.09,.38,8),mat);tip.position.set(side*.42,1.34,0);tip.rotation.z=side*.12;g.add(tip)}g.position.set(p.x,getY(p.x,p.z),p.z);sc.add(g);cacti.push({m:g,p:g.position});return g}
 
 function addCropArea(tp,center){const area={tp,center:center.clone(),plants:[],seedTimer:0};for(let i=0;i<2;i++){const a=Math.random()*Math.PI*2,r=Math.random()*4;area.plants.push(addCrop(tp,new T.Vector3(center.x+Math.cos(a)*r,getY(center.x,center.z),center.z+Math.sin(a)*r)))}cropAreas.push(area)}
 function addLake(x,z,r){
@@ -813,7 +812,7 @@ function addLake(x,z,r){
   for(let i=0;i<segments;i++)waterIdx.push(0,1+i,1+(i+1)%segments);
   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(waterVerts,3));geo.setIndex(waterIdx);geo.computeVertexNormals();
   const water=new T.Mesh(geo,new T.MeshPhysicalMaterial({color:0x39b9d5,roughness:.12,metalness:.02,transparent:true,opacity:.66,transmission:.12,thickness:.45,ior:1.33,clearcoat:.8,clearcoatRoughness:.12,side:T.DoubleSide,depthWrite:false}));water.renderOrder=3;water.receiveShadow=true;g.add(water);
-  const wallVerts=[],wallIdx=[];for(let i=0;i<segments;i++){const [ax,az]=outline[i],[bx,bz]=outline[(i+1)%segments];wallVerts.push(ax,level,az,bx,level,bz,bx,level-.82,bz,ax,level-.82,az);const q=i*4;wallIdx.push(q,q+1,q+2,q,q+2,q+3);}const wallGeo=new T.BufferGeometry();wallGeo.setAttribute('position',new T.Float32BufferAttribute(wallVerts,3));wallGeo.setIndex(wallIdx);wallGeo.computeVertexNormals();const waterBlock=new T.Mesh(wallGeo,new T.MeshPhysicalMaterial({color:0x238ca9,roughness:.22,transparent:true,opacity:.82,side:T.DoubleSide,depthWrite:true}));waterBlock.renderOrder=2;g.add(waterBlock);
+  
   const base=Float32Array.from(waterVerts);g.position.set(x,0,z);sc.add(g);
   const body={x,z,r,m:g,level,irregular:true,waterMesh:water,waveBase:base,wavePhase:Math.random()*Math.PI*2};waterBodies.push(body);return {x,z,r,level};
 }
@@ -852,7 +851,7 @@ function addRiver(points,width=2.4){
   // Build the river directly from its authored segments. Catmull-Rom splines
   // can overshoot the carved channel at bends and make water appear airborne.
   const verts=[],uvs=[],indices=[],wet=[],stepsPerSegment=36,totalSteps=(points.length-1)*stepsPerSegment;
-  const lakeLevel=getY(points[0][0],points[0][1])+.055,seaLevel=oceanSurface.position.y+.035;
+  const lakeLevel=waterBodies[0]?.level??-1.5,seaLevel=oceanSurface.position.y+.035;
   for(let i=0;i<=totalSteps;i++){
     const seg=Math.min(points.length-2,Math.floor(i/stepsPerSegment));
     const local=i===totalSteps?1:(i-seg*stepsPerSegment)/stepsPerSegment;
@@ -1273,32 +1272,12 @@ function addAnimal(sp,gn,p=null,age=0,familyId=null,genderOverride=null){
 function recordAnimalMemory(a,key,detail=''){if(!a)return;if(!a.memories)a.memories=new Set();if(a.memories.has(key))return;a.memories.add(key);a.memoryScore=Math.min(100,(a.memoryScore||0)+4+Math.min(6,a.memories.size*.25));a.lastMemory={key,detail,day,time:wTime};}
 function animalDescription(a){const age=a.age<(a.maturityAge||40)?'young':'adult',temperament=a.c?.aggressive?'predatory and alert':a.adapt?.nightActive?'mostly active at night':'observant and adaptable';const habitat=climateAt(a.p.x,a.p.z).name;const coat=a.phenotype?.coat||a.phenotype?.breed||a.breed||'natural';const learning=Object.entries(a.learnedCommands||{}).sort((x,y)=>y[1]-x[1])[0];return a.nm+' is a '+age+' '+(a.gender==='♀'?'female':'male')+' '+a.sp.toLowerCase()+' with genotype '+a.gn+'. Its '+coat+' appearance and '+temperament+' behavior are part of its individual profile. It is currently in the '+habitat+'. '+(learning?'It responds most reliably to “'+learning[0]+'” ('+learning[1]+' repetitions).':'It has not yet developed a preferred scientist command.');}
 function observeAnimalMemory(){const stamp=performance.now();for(const a of anm){if(!a||a.hp<=0||stamp-(a.__memoryObserveAt||0)<4500)continue;a.__memoryObserveAt=stamp;const local=localWeatherAt(a.p.x,a.p.z),biome=local.climate.key;if(a.__lastBiome!==biome){a.__pendingDiscovery={biome,name:local.climate.name,weather:local.state};a.__lastBiome=biome;}if(a.__pendingDiscovery&&a.__pendingDiscovery.weather!==local.state){recordAnimalMemory(a,'discovery:'+a.__pendingDiscovery.biome+':'+local.state,'Discovered '+a.__pendingDiscovery.name+' and experienced '+local.state+' afterward');a.__pendingDiscovery=null;}if(a.__lastLocalWeather&&a.__lastLocalWeather!==local.state&&a.__lastBiome){recordAnimalMemory(a,'weather-consequence:'+a.__lastBiome+':'+local.state,'Remembered a weather change in '+local.climate.name);}a.__lastLocalWeather=local.state;}}
-function issueScientistCommand(a,command){
- if(!a||!anm.includes(a)||a.hp<=0)return;
- const now=performance.now();a.learnedCommands=a.learnedCommands||{};a.learnedCommands[command]=(a.learnedCommands[command]||0)+1;
- a.commandOrder={type:command,started:now,until:now+(command==='follow'?120000:45000),target:null};a.commandCount=(a.commandCount||0)+1;
- a.memoryScore=Math.min(100,(a.memoryScore||0)+Math.max(.35,1.8/(1+a.learnedCommands[command]*.24)));
- let target=null;
- if(command==='flee'){
-  const dx=a.p.x-scientist.p.x,dz=a.p.z-scientist.p.z,base=Math.atan2(dx,dz);
-  for(let k=0;k<32;k++){const ang=base+(Math.random()-.5)*1.35,dist=18+k*1.8,x=a.p.x+Math.sin(ang)*dist,z=a.p.z+Math.cos(ang)*dist;if(a.c.mode==='aqua'||validPlantGround(x,z,1.8)){const route=canLandTraverse(a.p.x,a.p.z,x,z,a);if(a.c.mode==='aqua'||route){target=new T.Vector3(x,a.c.mode==='aqua'?a.p.y:getY(x,z),z);break;}}}
-  a.st='Command: Flee!';a.emergency=true;a.__movePriority='urgent';
- }else if(command==='sleep'){a.sleeping=true;a.__moveSpeed=0;a.st='Sleeping · scientist command';a.moveMode='Sleeping';}
- else if(command==='stay'){target=a.p.clone();a.__moveSpeed=0;a.st='Staying · scientist command';}
- else if(command==='follow'||command==='come'){target=scientist.p.clone();a.st=command==='follow'?'Following the field scientist':'Coming to the field scientist';}
- else if(command==='eat'||command==='forage'){
-  const meal=nearestMeal(a);if(meal?.o?.p){target=meal.o.p.clone();a.__mealTarget=meal.o;a.__mealTargetKind=meal.arr===flw?'flower':meal.arr===grs?'grass':meal.arr===sgr?'seagrass':'crop';a.st=command==='forage'?'Command: Forage':'Command: Eat';}
-  else if(a.c?.prey?.length){const prey=anm.filter(q=>q!==a&&q.hp>0&&a.c.prey.includes(q.sp)).sort((x,y)=>Math.hypot(a.p.x-x.p.x,a.p.z-x.p.z)-Math.hypot(a.p.x-y.p.x,a.p.z-y.p.z))[0];if(prey){target=prey.p.clone();a.commandOrder.preyId=prey.id;a.st='Command: Hunt for food';}}
- }else if(command==='drink'){
-  const waters=waterBodies.filter(w=>!w.mud).concat([{x:PC.x,z:PC.z,r:PR,level:-1.4}]).sort((x,y)=>Math.hypot(x.x-a.p.x,x.z-a.p.z)-Math.hypot(y.x-a.p.x,y.z-a.p.z));
-  const w=waters[0];if(w){const base=Math.atan2(a.p.z-w.z,a.p.x-w.x);for(let k=0;k<24&&!target;k++){const ang=base+k*Math.PI/12,x=w.x+Math.cos(ang)*(w.r+1.35),z=w.z+Math.sin(ang)*(w.r+1.35);if(validPlantGround(x,z,1.1))target=new T.Vector3(x,groundYAt(x,z),z);}}
-  a.st='Command: Drink';
- }
- if(target){a.commandOrder.target=target.clone();a.tg=target.clone();a.navPath=null;a.navTarget=null;a.__navWaypoint=null;}
- else if(command!=='sleep'&&command!=='stay'&&command!=='follow')a.commandOrder.until=now+9000;
- const status=document.getElementById('animal-command-status');if(status)status.textContent=a.nm+': '+command.toUpperCase()+(target?' · order active':' · no reachable target found');
- recordAnimalMemory(a,'scientist-command:'+command,'Received '+command+' from the field scientist');
-}
+function issueScientistCommand(a,command){if(!a||!anm.includes(a))return;const now=performance.now();a.learnedCommands=a.learnedCommands||{};a.learnedCommands[command]=(a.learnedCommands[command]||0)+1;a.commandOrder={type:command,started:now,until:now+45000,target:null};a.commandCount=(a.commandCount||0)+1;a.memoryScore=Math.min(100,(a.memoryScore||0)+Math.max(.35,1.8/(1+a.learnedCommands[command]*.24)));let target=null;
+ if(command==='flee'){const dx=a.p.x-scientist.p.x,dz=a.p.z-scientist.p.z,len=Math.hypot(dx,dz)||1;for(let k=0;k<12;k++){const ang=Math.atan2(dx,dz)+(Math.random()-.5)*.8,dist=16+k*2,x=a.p.x+Math.sin(ang)*dist,z=a.p.z+Math.cos(ang)*dist;if(a.c.mode==='aqua'||canLandTraverse(a.p.x,a.p.z,x,z,a)){target=new T.Vector3(x,a.c.mode==='aqua'?a.p.y:sampleTerrainY(x,z),z);break;}}a.st='Command: Flee!';a.emergency=true;a.__movePriority='urgent';}
+ else if(command==='sleep'){a.sleeping=true;a.__moveSpeed=0;a.st='Sleeping · scientist command';a.moveMode='Sleeping';}
+ else if(command==='eat'){const meal=nearestMeal(a);if(meal?.o?.p){target=meal.o.p.clone();a.__mealTarget=meal.o;a.__mealTargetKind=meal.arr===flw?'flower':meal.arr===grs?'grass':meal.arr===sgr?'seagrass':'crop';}else if(a.c?.prey?.length){const prey=anm.filter(q=>q!==a&&q.hp>0&&a.c.prey.includes(q.sp)).sort((x,y)=>a.p.distanceTo(x.p)-a.p.distanceTo(y.p))[0];if(prey){target=prey.p.clone();a.commandOrder.preyId=prey.id;}}a.st='Command: Eat!';}
+ else if(command==='drink'){const waters=waterBodies.filter(w=>!w.mud).sort((x,y)=>Math.hypot(x.x-a.p.x,x.z-a.p.z)-Math.hypot(y.x-a.p.x,y.z-a.p.z));const w=waters[0];if(w){const dx=a.p.x-w.x,dz=a.p.z-w.z,len=Math.hypot(dx,dz)||1;target=new T.Vector3(w.x+dx/len*(w.r+1.1),sampleTerrainY(w.x+dx/len*(w.r+1.1),w.z+dz/len*(w.r+1.1)),w.z+dz/len*(w.r+1.1));}a.st='Command: Drink!';}
+ if(target){a.commandOrder.target=target.clone();a.tg=target.clone();a.navPath=null;a.__navWaypoint=null;}else if(command!=='sleep'){a.commandOrder.until=now+9000;}const status=document.getElementById('animal-command-status');if(status)status.textContent=a.nm+': '+command.toUpperCase()+' · learned '+a.learnedCommands[command]+' time(s)';recordAnimalMemory(a,'scientist-command:'+command,'Received '+command+' from the field scientist');}
 document.querySelectorAll('.animal-command').forEach(b=>b.addEventListener('click',()=>issueScientistCommand(sel,b.dataset.command)));
 const isRep=(sp,g1,g2)=>SP[sp].rep.some(([a,b])=>(g1.includes(a)&&g2.includes(b))||(g1.includes(b)&&g2.includes(a)));
 const getChild=(sp,g1,g2)=>SP[sp].cb[`${g1}+${g2}`]||SP[sp].cb[`${g2}+${g1}`]||(SP[sp].strictGenetics?null:(g1.length>=g2.length?g1:g2));
@@ -1326,7 +1305,7 @@ for(const peak of mountainPeaks){for(let j=0;j<10;j++){const a=j*Math.PI*2/10+Ma
 for(let i=0;i<110;i++){const b=biomeDefs[Math.random()<.62?4:5],a=Math.random()*Math.PI*2,r=Math.random()*24,x=b[1]+Math.cos(a)*r,z=b[2]+Math.sin(a)*r;if(onIsland(x,z)&&Math.hypot(x-PC.x,z-PC.z)>PR+4)addFern(new T.Vector3(x,getY(x,z),z));}
 for(let i=0;i<4;i++)addDen(rLand());for(let i=0;i<3;i++)addCave(rLand());
 // Fallen-log shelters and natural rock crevices are habitat features, not decorative clutter.
-function addLogShelter(p){if(!p||branches.length>260)return null;const g=new T.Group(),bark=new T.MeshStandardMaterial({color:0x59402b,roughness:1}),inner=new T.MeshStandardMaterial({color:0x211a14,roughness:1});const trunk=new T.Mesh(new T.CylinderGeometry(.22,.29,2.8,9),bark);trunk.rotation.z=Math.PI/2;trunk.position.y=.25;g.add(trunk);const hollow=new T.Mesh(new T.CylinderGeometry(.115,.115,2.84,8),inner);hollow.rotation.z=Math.PI/2;hollow.position.y=.27;g.add(hollow);g.position.set(p.x,groundYAt(p.x,p.z),p.z);g.rotation.y=Math.random()*Math.PI;sc.add(g);const shelter={m:g,p:new T.Vector3(p.x,groundYAt(p.x,p.z),p.z),kind:'log'};caves.push(shelter);return shelter;}
+function addLogShelter(p){if(!p||branches.length>260)return null;const g=new T.Group(),bark=new T.MeshStandardMaterial({color:0x59402b,roughness:1}),inner=new T.MeshStandardMaterial({color:0x211a14,roughness:1});const trunk=new T.Mesh(new T.CylinderGeometry(.22,.29,2.8,9),bark);trunk.rotation.z=Math.PI/2;trunk.position.y=.25;g.add(trunk);const hollow=new T.Mesh(new T.CylinderGeometry(.115,.115,2.84,8),inner);hollow.rotation.z=Math.PI/2;hollow.position.y=.27;g.add(hollow);g.position.set(p.x,getY(p.x,p.z),p.z);g.rotation.y=Math.random()*Math.PI;sc.add(g);const shelter={m:g,p:new T.Vector3(p.x,getY(p.x,p.z),p.z),kind:'log'};caves.push(shelter);return shelter;}
 for(let i=0;i<14;i++){const p=rLand();if(p&&onIsland(p.x,p.z)&&riverDistance(p.x,p.z).d>3)addLogShelter(p);}
 for(let i=0;i<10;i++){const p=rLand();if(p&&onIsland(p.x,p.z)&&riverDistance(p.x,p.z).d>3)addCave(p);}
 
@@ -1355,7 +1334,7 @@ const wikiArticles=[
 {title:'Genotypes & inheritance',icon:'🧬',tags:['genotype','genes','genetics','inheritance','alleles','breeding'],intro:'Genotypes describe inherited gene combinations. Offspring receive genetic contributions from both parents.',sections:[['Alleles','Each letter represents a gene variant used by Terratown’s simplified inheritance model. Genotypes always begin with Α (alpha) in the new species rules. A number after an allele shows its count: Γ2 means two copies of Γ, not a new allele named Γ2.'],['Crosses','A × B can produce AB. Β × Γ can produce ΒΓ. Repeated copies use a trailing number, such as Γ × Γ → Γ2 or Α × Α → Α2.'],['Phenotypes','Visible traits are the expression of inherited combinations, modified by species-specific appearance rules and random variation.']]},
 {title:'Pedigrees & family trees',icon:'🌳',tags:['pedigree','family','parents','offspring','lineage','kinship'],intro:'A pedigree records parent-offspring relationships and helps explain how families develop over generations.',sections:[['Parent links','Each offspring stores references to its parents. The family tree uses those links to show ancestry and descendants.'],['Family groups','Animals can share a family identity and a home anchor. Family membership can persist across generations.'],['Reading a pedigree','Follow links from parent to offspring. A missing living parent does not erase the historical relationship.']]},
 {title:'Weather cycle',icon:'🌦️',tags:['weather','rain','snow','thunderstorm','freezing rain','clouds','precipitation'],intro:'Weather changes in evolving fronts. Cloud cover, precipitation and wind influence temperature and animal comfort.',sections:[['Weather states','Fair, partly cloudy, overcast, rain and thunderstorm conditions can cycle over time.'],['Temperature gates','Thunderstorms require at least 40°F in this ecosystem. Below that threshold, cold precipitation can become snow; a rare freezing-rain event can occur near freezing.'],['Effects','Rain and snow change the atmosphere and ground appearance. Cold weather can stress animals that lack suitable adaptation.']]},
-{title:'Season & time cycle',icon:'🕒',tags:['season','time','day','night','winter','spring','summer','autumn','clock'],intro:'One in-game day lasts three real minutes. The world clock drives light, sleep patterns and seasonal progression.',sections:[['Day and night','The clock advances continuously from 00:00 to 24:00. Sun position and sky lighting follow the time of day.'],['Monthly climate','Regional temperatures follow monthly low/high normals in Fahrenheit. Daily heating rises toward the daytime high and falls toward the nighttime low; cloud cover can cool sunny hours while insulating the night.'] ,['Seasons','Seasons follow a repeating 12-day cycle with mixed transition days between Winter, Spring, Summer and Autumn. Temperature transitions smoothly toward the next season near the boundary.'],['Reset','The settings panel can reset the clock to Day 1 at 08:00 without clearing the population.']]},
+{title:'Season & time cycle',icon:'🕒',tags:['season','time','day','night','winter','spring','summer','autumn','clock'],intro:'One in-game day lasts three real minutes. The world clock drives light, sleep patterns and seasonal progression.',sections:[['Day and night','The clock advances continuously from 00:00 to 24:00. Sun position and sky lighting follow the time of day.'],['Monthly climate','Regional temperatures follow monthly low/high normals in Fahrenheit. Daily heating rises toward the daytime high and falls toward the nighttime low; cloud cover can cool sunny hours while insulating the night.'] ,['Seasons','Seasons progress in three-day blocks: Spring, Summer, Autumn and Winter. Temperature transitions smoothly toward the next season near the boundary.'],['Reset','The settings panel can reset the clock to Day 1 at 08:00 without clearing the population.']]},
 {title:'Dijkstra pathfinding',icon:'🧭',tags:['dijkstra','navigation','pathfinding','trees','obstacles','route'],intro:'Dijkstra’s algorithm searches a graph for the lowest-cost route from an animal to its destination.',sections:[['Grid graph','Nearby map cells are nodes. Adjacent cells are connected by edges whose costs represent travel difficulty.'],['Obstacle costs','Tree trunks, canopies, steep slopes and unsuitable terrain should increase travel cost or block passage.'],['Why it matters','A path should bend around obstacles rather than sending an animal through a tree or mountain. The final movement controller still needs collision and terrain-grounding checks.']]},
 {title:'Terrain & grounding',icon:'🏞️',tags:['terrain','ground','elevation','heightmap','collision','under map'],intro:'The terrain is a continuous height field with hills, valleys, mountains, rivers and biome regions.',sections:[['Height sampling','Animal ground height is sampled from the terrain function at its horizontal position.'],['Ground lock','Land animals should keep their root just above the sampled surface. Interpolation must never allow the visual model to lag far below the ground.'],['Underlay','A foundation below the terrain prevents visual gaps from exposing empty space beneath the island.']]},
 {title:'Nomadic & fixed families',icon:'🐾',tags:['nomadic','fixed','territory','home range','migration','family'],intro:'Families have different movement strategies that shape where they spend their lives.',sections:[['Fixed families','Usually remain near a home anchor and only shift their main territory occasionally.'],['Nomadic families','Roam across a much wider range, may leave the map boundary and later return from another edge.'],['Inheritance','Young animals can inherit the family movement style and learn the same general home-range pattern.']]},
@@ -1516,7 +1495,6 @@ function runMatingSystem(dt){
   for(const o of adults){const k=`${o.sp}|${o.gender}|${Math.floor(o.p.x/mateCellSize)}|${Math.floor(o.p.z/mateCellSize)}`;let b=mateBuckets.get(k);if(!b)mateBuckets.set(k,b=[]);b.push(o);}
   const locked=new Set();
   for(const a of adults){
-    if(a.sleeping){a.mt=null;a.__courtshipTarget=null;continue;}
     if(a.cd>0){a.cd=Math.max(0,a.cd-dt);if(a.cd===0&&a.rej)a.rej.clear();}
     // Fertility target: about 150 simulation seconds from empty to full in ordinary
     // conditions. Good nutrition, hydration, energy and health accelerate recovery;
@@ -1535,14 +1513,14 @@ function runMatingSystem(dt){
     if(!a.mature||a.b.r<75||a.cd>0||a.emergency||a.mateLock)continue;
     const predator=!!a.c.prd;if((predator&&livingPredators>=22)||(!predator&&livingPassives>=100))continue;
     let mate=a.mt;
-    if(!mate||!adultSet.has(mate)||mate===a||mate.sp!==a.sp||mate.gender===a.gender||!['♂','♀'].includes(mate.gender)||!['♂','♀'].includes(a.gender)||mate.hp<=0||!mate.mature||mate.b.r<65||mate.cd>0||mate.emergency||mate.sleeping||(mate.rej&&mate.rej.has(a.id))||mate.mateLock){
-      let nearest=null,nearestD=126*126;const cx=Math.floor(a.p.x/mateCellSize),cz=Math.floor(a.p.z/mateCellSize),opposite=a.gender==='♂'?'♀':'♂';for(let gx=cx-3;gx<=cx+3;gx++)for(let gz=cz-3;gz<=cz+3;gz++){const candidates=mateBuckets.get(a.sp+'|'+opposite+'|'+gx+'|'+gz)||[];for(const o of candidates){if(o===a||o.hp<=0||!o.mature||o.b.r<65||o.cd>0||o.emergency||o.sleeping||o.mateLock||(a.rej&&a.rej.has(o.id)))continue;const d=o.p.distanceToSquared(a.p);if(d<nearestD){nearest=o;nearestD=d;}}}mate=nearest;
-      a.mt=mate;if(mate)mate.mt=a;
+    if(!mate||!adultSet.has(mate)||mate===a||mate.sp!==a.sp||mate.gender===a.gender||!['♂','♀'].includes(mate.gender)||!['♂','♀'].includes(a.gender)||mate.hp<=0||!mate.mature||mate.b.r<75||mate.cd>0||mate.emergency||(mate.rej&&mate.rej.has(a.id))||mate.mateLock){
+      let nearest=null,nearestD=84*84;const cx=Math.floor(a.p.x/mateCellSize),cz=Math.floor(a.p.z/mateCellSize),opposite=a.gender==='♂'?'♀':'♂';for(let gx=cx-2;gx<=cx+2;gx++)for(let gz=cz-2;gz<=cz+2;gz++){const candidates=mateBuckets.get(`${a.sp}|${opposite}|${gx}|${gz}`)||[];for(const o of candidates){if(o===a||o.hp<=0||!o.mature||o.b.r<72||o.cd>0||o.emergency||o.mateLock||(a.rej&&a.rej.has(o.id)))continue;const d=o.p.distanceToSquared(a.p);if(d<nearestD){nearest=o;nearestD=d;}}}mate=nearest;
+      a.mt=mate;
     }
     if(!mate)continue;
-    a.__courtshipTarget=mate;mate.__courtshipTarget=a;
-    a.st='Seeking Mate';mate.st='Seeking Mate';
-    a.tg=mate.p.clone();mate.tg=a.p.clone();
+    a.st='Seeking Mate (CBIRR)';mate.st=mate.st==='Wandering'?'Seeking Mate (CBIRR)':mate.st;
+    a.tg=mate.p.clone();
+    if(mate.b.r>=65&&!mate.mateLock)mate.tg=a.p.clone();
     const dist=a.p.distanceTo(mate.p),reach=(a.c.sz||.5)+(mate.c.sz||.5)+.7;
     if(dist>reach)continue;
     // Atomic pair lock prevents both animals producing duplicate offspring in the same update.
@@ -1625,7 +1603,7 @@ document.getElementById('reset-entire-world')?.addEventListener('click',()=>{
   for(const arr of [trees,flw,ferns,crops,cropAreas,grs,sgr,branches,dens,caves,cacti]){for(const o of arr){if(o?.m)sc.remove(o.m);}arr.length=0;}
   flowerSeedBank.length=0;
   try{applySeasonalChanges();}catch(e){}
-  const d=document.getElementById('c-day'),t=document.getElementById('c-tim'),sea=document.getElementById('c-sea');if(d)d.textContent='1';if(t)t.textContent='08:00';if(sea)sea.textContent=seasonLabelForDay(1);
+  const d=document.getElementById('c-day'),t=document.getElementById('c-tim'),sea=document.getElementById('c-sea');if(d)d.textContent='1';if(t)t.textContent='08:00';if(sea)sea.textContent='Winter';
   try{localStorage.removeItem('terratown-achievements-v1');}catch(e){}
   lg('↺ Entire simulation progress reset · starting wildlife and winter restored','lm');
 });
@@ -1653,7 +1631,7 @@ function applyFocusedNeedPath(a,dt){
   if(!a?.p||!a?.tg||!a.b||a.__carryingFood||a.sleeping||a.emergency||a.__movePriority==='urgent')return;
   if(a.sp==='Hummingbird'&&flw.length){
     let bloom=null,best=Infinity;
-    for(const f of flw){if(f.fruitType)continue;const d=a.p.distanceToSquared(f.p);if(d<best){best=d;bloom=f;}}
+    for(const f of flw){const d=a.p.distanceToSquared(f.p);if(d<best){best=d;bloom=f;}}
     if(bloom){
       a.__pollinationFlower=bloom;
       if(best<2.8*2.8){
@@ -1718,7 +1696,7 @@ function repairAnimalState(a){
 // Direction-locked steering: turn first, then translate only along the model's facing axis.
 function moveAnimalFacing(a,target,dt,speed,turnRate=5){
   if(!a?.m||!a?.p||!target)return 0;
-  if(a.commandOrder){const order=a.commandOrder,stamp=performance.now();if(stamp>order.until){a.commandOrder=null;if(order.type==='sleep'){a.sleeping=false;a.st='Waking after scientist command';}}else if(order.type==='sleep'||order.type==='stay'){a.__moveSpeed=0;a.st=order.type==='sleep'?'Sleeping · scientist command':'Staying · scientist command';a.moveMode=order.type==='sleep'?'Sleeping':'Idle';return 0;}else{if(order.type==='follow'||order.type==='come')order.target=scientist.p.clone();if(order.target&&Math.hypot(order.target.x-a.p.x,order.target.z-a.p.z)<1.35){if(order.type==='eat'||order.type==='forage'){const meal=a.__mealTarget;if(meal&&a.__mealTargetKind){const list=a.__mealTargetKind==='flower'?flw:a.__mealTargetKind==='grass'?grs:a.__mealTargetKind==='seagrass'?sgr:crops,idx=list.indexOf(meal);if(idx>=0){if(list===crops&&(meal.bitesLeft||1)>1){meal.bitesLeft--;meal.m.scale.multiplyScalar(.82);}else{list.splice(idx,1);sc.remove(meal.m);}a.b.u=Math.max(0,(a.b.u||0)-48);a.st='Ate on scientist command';}}else if(order.preyId){const prey=anm.find(q=>q.id===order.preyId);if(prey){prey.hp=Math.max(0,prey.hp-35);prey.healthCause='predator attack';prey.deathCause='Attacked';a.b.u=Math.max(0,(a.b.u||0)-28);a.st='Ate after scientist hunt order';}}a.__mealTarget=null;}else if(order.type==='drink'){a.b.t=Math.max(0,(a.b.t||0)-40);a.st='Drank on scientist command';}else if(order.type==='flee'){a.st='Fled on scientist command';a.emergency=false;}else if(order.type==='come')a.st='Arrived at the field scientist';recordAnimalMemory(a,'command-result:'+order.type,'Completed '+order.type+' command');if(order.type!=='follow')a.commandOrder=null;a.__moveSpeed=0;return 0;}}}
+  if(a.commandOrder){const order=a.commandOrder;if(performance.now()>order.until){a.commandOrder=null;a.sleeping=false;}else if(order.type==='sleep'){a.__moveSpeed=0;a.st='Sleeping · scientist command';a.moveMode='Sleeping';return 0;}else if(order.target){target=order.target;if(Math.hypot(target.x-a.p.x,target.z-a.p.z)<1.15){if(order.type==='eat'){a.b.u=Math.max(0,(a.b.u||0)-35);a.st='Ate on scientist command';if(order.preyId){const prey=anm.find(q=>q.id===order.preyId);if(prey){prey.hp=Math.max(0,prey.hp-22);prey.healthCause='predator attack';prey.deathCause='Attacked';}}}else if(order.type==='drink'){a.b.t=Math.max(0,(a.b.t||0)-40);a.st='Drank on scientist command';}else if(order.type==='flee'){a.st='Fled on scientist command';a.emergency=false;}recordAnimalMemory(a,'command-result:'+order.type,'Completed '+order.type+' command');a.commandOrder=null;a.__moveSpeed=0;return 0;}}}
   const tx=target.x-a.p.x,tz=target.z-a.p.z;
   const desired=Math.hypot(tx,tz);
   const safeDt=Math.max(0,Math.min(.08,Number.isFinite(dt)?dt:0));
@@ -1748,14 +1726,16 @@ function moveAnimalFacing(a,target,dt,speed,turnRate=5){
   const step=Math.min(desired,Math.max(0,a.__moveSpeed)*safeDt);
   if(step<.00005)return 0;
   const nx=a.p.x+Math.sin(a.__heading)*step,nz=a.p.z+Math.cos(a.__heading)*step;
-  if((a.c?.mode==='land'||a.c?.mode==='amph')&&!a.swimming&&!canLandTraverse(a.p.x,a.p.z,nx,nz,a)){
+  const nextWater=(a.c?.mode==='land'||a.c?.mode==='amph')?openWaterAt(nx,nz):null;
+  if((a.c?.mode==='land'||a.c?.mode==='amph')&&!a.swimming&&!nextWater&&!canLandTraverse(a.p.x,a.p.z,nx,nz,a)){
     a.__moveSpeed=0;a.__navWaypoint=null;a.navPath=null;a.__blockedAt=performance.now();
     // Keep the body on the last valid triangle; never invent a floor below a cliff.
     const gy=sampleWalkSurface(a.p.x,a.p.z)?.y??sampleTerrainY(a.p.x,a.p.z);if(Number.isFinite(gy))a.p.y=gy+Math.max(.07,(a.c?.sz||.5)*.075);
     return 0;
   }
   a.p.x=nx;a.p.z=nz;
-  const walkSurface=(a.c?.mode==='land'||a.c?.mode==='amph')&&!a.swimming?sampleWalkSurface(a.p.x,a.p.z):null;const ground=walkSurface?walkSurface.y:sampleTerrainY(a.p.x,a.p.z);if(Number.isFinite(ground))a.p.y=ground+Math.max(.07,(a.c?.sz||.5)*.075);if(walkSurface&&walkSurface.normal.y>=((a.sp==='Bear'||a.sp==='Cougar')?.72:.88))a.__lastSafeGroundPos=a.p.clone();
+  if(a.c?.mode==='land'||a.c?.mode==='amph'){const water= openWaterAt(a.p.x,a.p.z);if(water){a.swimming=true;a.__inOpenWater=true;a.p.y=(waterSurfaceAt(a.p.x,a.p.z)??a.p.y)-.22+Math.sin((a.ph||0)*1.7)*.025;}else{a.swimming=false;a.__inOpenWater=false;}}
+  const walkSurface=(a.c?.mode==='land'||a.c?.mode==='amph')&&!a.swimming?sampleWalkSurface(a.p.x,a.p.z):null;const ground=walkSurface?walkSurface.y:sampleTerrainY(a.p.x,a.p.z);if(!a.swimming&&Number.isFinite(ground))a.p.y=ground+Math.max(.07,(a.c?.sz||.5)*.075);if(walkSurface&&walkSurface.normal.y>=((a.sp==='Bear'||a.sp==='Cougar')?.72:.88))a.__lastSafeGroundPos=a.p.clone();
   // Newborns are still learning their footing: a rare, tiny stumble affects pace, not destination.
   if(a.age<1.4&&Math.random()<safeDt*.10){a.__moveSpeed*=.72;a.__babyStumbleUntil=performance.now()+180;}
   return step;
@@ -1765,7 +1745,7 @@ function keepAnimalOnTerrain(a){
  if(!a||!a.p||!a.m||!a.m.visible||a.offMapUntil||(a.c?.mode!=='land'&&a.c?.mode!=='amph')||a.swimming)return;
  let x=a.p.x,z=a.p.z;
  if(!Number.isFinite(x)||!Number.isFinite(z)){const safe=rLand();a.p.set(safe.x,safe.y,safe.z);x=a.p.x;z=a.p.z;a.tg=safe.clone();a.navPath=null;}
- const rv=riverDistance(x,z),slopeLimit=rv.width>0&&rv.d<rv.width*3.35?.08:heatDesertTransition(x,z)?.27:.5;
+ const slopeLimit=.5;
  let surface=onIsland(x,z)?sampleWalkSurface(x,z):null;
  const valid=!!surface&&Number.isFinite(surface.y)&&surface.normal.y>=slopeLimit&&hasSolidGround(x,z);
  if(!valid){
@@ -1789,7 +1769,7 @@ function tick(dt){
   wildFoodSpawnClock+=dt;
   if(wildFoodSpawnClock>=wildFoodSpawnNext){
     wildFoodSpawnClock=0;wildFoodSpawnNext=180+Math.random()*120;
-    if(flw.length<340&&crops.length<320){const kinds=Object.keys(FOOD),kind=kinds[Math.floor(Math.random()*kinds.length)],point=randomFoodPoint(kind);if(point){if(['Apple','Orange','Banana','Blueberry','Raspberry','Grapes','Strawberry','Watermelon','Tomato'].includes(kind))addFruitBlossom(kind,null,point);else addCrop(kind,point);}}
+    if(crops.length<320){const kinds=Object.keys(FOOD),kind=kinds[Math.floor(Math.random()*kinds.length)],point=randomFoodPoint(kind);if(point)addCrop(kind,point);}
   }
   // Repair any incomplete animal records before AI runs; one malformed newcomer must not freeze the ecosystem.
   for(const a of anm){repairAnimalState(a);if(a?.offMapUntil&&performance.now()>=a.offMapUntil){const edgeAng=Math.random()*Math.PI*2,edgeR=72+Math.random()*48,x=Math.cos(edgeAng)*edgeR,z=Math.sin(edgeAng)*edgeR;if(onIsland(x,z)){a.p.set(x,getY(x,z),z);a.m.position.copy(a.p);a.tg=familyWanderTarget(a);a.m.visible=true;a.offMapUntil=0;a.navPath=null;}else a.offMapUntil=performance.now()+2500;}}
@@ -1798,6 +1778,8 @@ function tick(dt){
   const sea=SEASONS[sIdx],isNight=wTime<5.5||wTime>19.5;for(const tr of trees)if(tr.fruitMeshes)for(const fm of tr.fruitMeshes)fm.visible=sIdx!==3;
   // A living weather cycle: fronts evolve over time, with season-aware probabilities.
   weatherClock+=dt;
+  if(weatherState==='Thunderstorm'){nextThunderStrike-=dt;if(nextThunderStrike<=0){addThunderStrike();nextThunderStrike=4+Math.random()*8;}}else nextThunderStrike=2+Math.random()*5;
+  for(let i=thunderMarkers.length-1;i>=0;i--){const q=thunderMarkers[i];q.life-=dt;q.marker.material.opacity=Math.max(0,Math.min(1,q.life/.55));if(q.life<=0){sc.remove(q.marker);q.marker.material.map?.dispose();q.marker.material.dispose();thunderMarkers.splice(i,1);}}
   if(weatherClock>=weatherSpan){
     weatherClock=0;weatherSpan=28+Math.random()*34;
     const stormChance=(sea==='Summer'?.17:sea==='Winter'?.08:.11)*precipFrequencyScale;
@@ -1835,11 +1817,11 @@ function tick(dt){
   const typePriority=weatherState==='Thunderstorm'?'Cumulonimbus':weatherState==='Rain'?'Stratus':weatherState==='Overcast'?'Stratus':weatherState==='Fair'?'Cirrus':'Cumulus';
   clouds.forEach(cl=>{const type=cl.userData.type,forced=type===typePriority,threshold=cloudCover+(forced?.22:0);cl.visible=cl.userData.cover<threshold;cl.position.x+=dt*(wSpd*.075)*cl.userData.drift;cl.position.z+=dt*(wSpd*.018);if(cl.position.x>180)cl.position.x=-180;if(cl.position.z>180)cl.position.z=-180;});
 
-  document.getElementById('c-day').textContent=day;document.getElementById('c-sea').textContent=seasonLabelForDay(day);
+  document.getElementById('c-day').textContent=day;{const phase=((day-1)%3+wTime/24)/3,blend=T.MathUtils.smoothstep(phase,.70,1),next=SEASONS[(sIdx+1)%4];document.getElementById('c-sea').textContent=blend>.015?`${sea} → ${next} ${Math.round(blend*100)}%`:sea;}
   document.getElementById('c-tim').textContent=`${String(Math.floor(wTime)).padStart(2,'0')}:${String(Math.floor((wTime%1)*60)).padStart(2,'0')}`;
-  document.getElementById('c-sol').textContent=`${Math.round(sunLvl*.9)}°`;document.getElementById('c-tmp').textContent=`${Math.round(tempF)}°F`;document.getElementById('c-tmp').title='Local temperature at the field scientist, adjusted for the terrain elevation';
-  const windMph=Math.round(wSpd*.621371);window.__ttWindMph=windMph;window.__ttWindDir=wDir;const local=localWeatherAt(scientist.p.x,scientist.p.z),localWind=Math.round(windMph+Math.max(0,local.climate.elevation)*.12+Math.sin(scientist.p.x*.04+scientist.p.z*.03)*2),localDir=DIRS[(DIRS.indexOf(wDir)+Math.round(Math.sin(scientist.p.x*.012-scientist.p.z*.01)*2)+8)%8];document.getElementById('c-tmp').textContent=Math.round(local.tempF)+'°F';document.getElementById('c-prc').textContent=Math.round(local.wet)+'% potential';document.getElementById('c-wthr').textContent=local.state;document.getElementById('c-lwind').textContent=localWind+' mph '+localDir;
-  const wn=document.getElementById('weather-now');if(wn){const phrase=local.state==='Rain'||local.state==='Showers'?'Rain in '+local.climate.name:local.state==='Snow'||local.state==='Snow showers'?'Snow in '+local.climate.name:local.state==='Sunny & hot'?'Sunny & hot in '+local.climate.name:local.state+' in '+local.climate.name;wn.innerHTML='<b>'+phrase+'</b><p>'+Math.round(local.tempF)+'°F · local precipitation potential '+Math.round(local.wet)+'%</p><p>Local wind '+localWind+' mph '+localDir+'</p><p>'+local.climate.name+' · '+(local.climate.elevation>11?'High alpine elevation':local.climate.key==='MUD PADDY'?'Warm, waterlogged lowland':local.climate.key==='SAND'||local.climate.key==='CANYON'?'Dry, heat-retaining terrain':'Regional microclimate')+'</p>';}
+  document.getElementById('c-sol').textContent=`${Math.round(sunLvl*.9)}°`;document.getElementById('c-tmp').textContent=`${Math.round(tempF)}°F`;document.getElementById('c-tmp').title=`Regional temperature: ${Math.round(tempF)}°F at low elevation; colder with altitude`;
+  const windMph=Math.round(wSpd*.621371);window.__ttWindMph=windMph;window.__ttWindDir=wDir;document.getElementById('c-wnd').textContent=`${windMph} mph ${wDir}`;document.getElementById('c-prc').textContent=precipRate>0?`${precipType} · ${precipRate.toFixed(1)} mm/h`:'Dry · 0 mm/h';
+  document.getElementById('c-wthr').textContent=(precipType!=='None'?precipType:weatherState)+(rainOvr>=0?' · override':'');const wn=document.getElementById('weather-now');if(wn){const local=localWeatherAt(scientist.p.x,scientist.p.z);const phrase=local.state==='Rain'||local.state==='Showers'?'Rain in '+local.climate.name:local.state==='Snow'||local.state==='Snow showers'?'Snow in '+local.climate.name:local.state==='Sunny & hot'?'Sunny & hot in '+local.climate.name:local.state+' in '+local.climate.name;wn.innerHTML='<b>'+phrase+'</b><p>'+Math.round(local.tempF)+'°F · local precipitation potential '+Math.round(local.wet)+'%</p><p>Global sky: '+weatherState+' · Wind '+windMph+' mph '+wDir+'</p><p>'+local.climate.name+' · '+(local.climate.elevation>11?'High alpine elevation':local.climate.key==='MUD PADDY'?'Warm, waterlogged lowland':local.climate.key==='SAND'||local.climate.key==='CANYON'?'Dry, heat-retaining terrain':'Regional microclimate')+'</p>';}
   const visibleTypes=cloudTypes.filter(t=>clouds.some(c=>c.visible&&c.userData.type===t));document.getElementById('c-cld').textContent=visibleTypes.length?visibleTypes.join(', '):'Clear';
 
   // Grass, SeaGrass & Sunlight Flowers
@@ -2044,7 +2026,7 @@ function tick(dt){
       // allocated several temporary arrays per animal per tick and became expensive
       // as the ecosystem filled up; this preserves the exact diet gates without sorting.
       const isBird=['Chicken','Eagle','Hummingbird','Flamingo'].includes(a.sp),useGroundDistance=isBird||a.sp==='Fish';
-      let food=null,bestFoodD=Infinity;const considerFood=(item,arr)=>{if(!item?.p)return;const dx=item.p.x-a.p.x,dy=(useGroundDistance||item.attachedTree)?0:item.p.y-a.p.y,dz=item.p.z-a.p.z,d=dx*dx+dy*dy+dz*dz;if(d<bestFoodD){bestFoodD=d;food={o:item,arr};}};
+      let food=null,bestFoodD=Infinity;const considerFood=(item,arr)=>{if(!item?.p)return;const dx=item.p.x-a.p.x,dy=useGroundDistance?0:item.p.y-a.p.y,dz=item.p.z-a.p.z,d=dx*dx+dy*dy+dz*dz;if(d<bestFoodD){bestFoodD=d;food={o:item,arr};}};
       if(a.sp==='Fish'||a.sp==='Flamingo'){for(const item of sgr)considerFood(item,sgr);}
       else if(a.sp==='Hummingbird'){for(const item of flw)if(sIdx!==3||item.tp==='Iris')considerFood(item,flw);}
       else{for(const item of flw)if(animalCanEatFlower(a,item))considerFood(item,flw);for(const item of grs)if(animalCanEatGrass(a,item))considerFood(item,grs);for(const item of crops)if(item.ripe!==0&&animalCanEatCrop(a,item))considerFood(item,crops);if(a.sp==='Hedgehog')for(const item of ins)if(item.st==='Caterpillar')considerFood(item,ins);}
@@ -2058,12 +2040,13 @@ function tick(dt){
           else a.tg=fd.p.clone();
           a.tg.y=getY(a.tg.x,a.tg.z)+3.2;
         }else a.tg=fd.p.clone();
-        const reached=(useGroundDistance||fd.attachedTree)?groundDist(fd)<(a.sp==='Hummingbird'?2.8:2.6):a.p.distanceTo(fd.p)<1.25;
+        const reached=useGroundDistance?groundDist(fd)<(a.sp==='Hummingbird'?2.8:a.sp==='Fish'?2.6:2.2):a.p.distanceTo(fd.p)<1.25;
         if(reached){
           if(FOOD[fd.tp]){
             // Eat at the harvest site; no long carry-home detour can strand a hungry animal.
+            const idx=food.arr.indexOf(fd);if(idx>=0)food.arr.splice(idx,1);
             const area=cropAreas.find(x=>x.tp===fd.tp&&x.plants.includes(fd));if(area)area.plants=area.plants.filter(x=>x!==fd);
-            if((fd.bitesLeft||1)>1){fd.bitesLeft--;fd.m.scale.multiplyScalar(.82);a.st='Taking a bite of '+fd.tp;}else{const idx=food.arr.indexOf(fd);if(idx>=0)food.arr.splice(idx,1);sc.remove(fd.m);a.st='Finished '+fd.tp;}a.eatAnim=.85;a.moveMode='Eating';a.b.u=Math.max(0,a.b.u-58);a.__activeSinceMeal=0;a.b.r=Math.min(100,a.b.r+8);a.__focusNeed=null;a.__focusTarget=null;
+            sc.remove(fd.m);a.eatAnim=.85;a.moveMode='Eating';a.st='Eating '+fd.tp;a.b.u=Math.max(0,a.b.u-58);a.__activeSinceMeal=0;a.b.r=Math.min(100,a.b.r+8);a.__focusNeed=null;a.__focusTarget=null;
           }else{
             a.eatAnim=.72;a.moveMode='Eating';a.st=a.sp==='Hummingbird'?'Drinking nectar':'Eating';burst(a.p.clone().add(new T.Vector3(0,.55,0)),a.sp==='Hummingbird'?0xffd166:0xc9a46b,6);
             a.b.u=Math.max(0,a.b.u-(a.sp==='Hummingbird'?52:a.c.prd?32:45));a.__activeSinceMeal=0;
@@ -2133,12 +2116,9 @@ function tick(dt){
     // Fresh remains are a high-priority scent trail: predators sprint directly to the drop site.
     if(a.c.prd&&a.huntRemainsUntil>performance.now()&&a.huntRemainsTarget){a.tg=a.huntRemainsTarget.clone();a.st='Rushing to fresh remains';}
     // Clamp destinations to the square map and family radius.
-    if(a.tg){a.tg.x=Math.max(-WR+4,Math.min(WR-4,a.tg.x));a.tg.z=Math.max(-WR+4,Math.min(WR-4,a.tg.z));const home=a.homeAnchor||a.p,limit=a.familyMode==='fixed'?15:60,dx=a.tg.x-home.x,dz=a.tg.z-home.z,dist=Math.hypot(dx,dz);if(!a.mt&&(a.familyMode==='nomadic'||!a.emergency)&&dist>limit){a.tg.x=home.x+dx/dist*limit;a.tg.z=home.z+dz/dist*limit;a.tg.y=getY(a.tg.x,a.tg.z);}}
+    if(a.tg){a.tg.x=Math.max(-WR+4,Math.min(WR-4,a.tg.x));a.tg.z=Math.max(-WR+4,Math.min(WR-4,a.tg.z));const home=a.homeAnchor||a.p,limit=a.familyMode==='fixed'?15:60,dx=a.tg.x-home.x,dz=a.tg.z-home.z,dist=Math.hypot(dx,dz);if((a.familyMode==='nomadic'||!a.emergency)&&dist>limit){a.tg.x=home.x+dx/dist*limit;a.tg.z=home.z+dz/dist*limit;a.tg.y=getY(a.tg.x,a.tg.z);}}
     // Rank ordinary needs and commit to one destination until it is reached; emergencies can interrupt.
     applyFocusedNeedPath(a,dt);
-    if(a.commandOrder&&performance.now()<=a.commandOrder.until&&a.commandOrder.type!=='sleep'&&a.commandOrder.type!=='stay'){if(a.hp>22&&Number(a.b.oxygen??100)>18&&!a.healthCause){if(a.commandOrder.type==='follow'||a.commandOrder.type==='come')a.commandOrder.target=scientist.p.clone();if(a.commandOrder.target){a.tg=a.commandOrder.target.clone();a.__movePriority='command';a.navPath=null;a.navTarget=null;}}else{a.commandOrder=null;a.st='Command interrupted by a critical survival need';}}
-    if(a.mt&&adultSet.has(a.mt)&&a.mt.hp>0&&a.mt.mature&&!a.mt.emergency&&!a.emergency&&!a.commandOrder){a.__courtshipTarget=a.mt;a.tg=a.mt.p.clone();a.st='Seeking Mate';a.__movePriority='courtship';a.navPath=null;}else if(a.__courtshipTarget&&!a.commandOrder){a.__courtshipTarget=null;if(a.mt&&!adultSet.has(a.mt))a.mt=null;}
-    if(a.commandOrder&&performance.now()<=a.commandOrder.until&&a.commandOrder.type!=='sleep'&&a.commandOrder.type!=='stay'&&a.commandOrder.target){if(a.commandOrder.type==='follow'||a.commandOrder.type==='come')a.commandOrder.target=scientist.p.clone();a.tg=a.commandOrder.target.clone();a.__movePriority='command';}
     // Smooth Steering & Limb Animation
     if((a.c.mode==='land'||a.c.mode==='amph'||a.sp==='Hummingbird')&&!a.swimming&&a.tg&&Math.hypot(a.tg.x-a.p.x,a.tg.z-a.p.z)>2){const wp=routeAnimal(a,a.tg,false);if(wp)a.__navWaypoint=wp;}else a.__navWaypoint=null;
     const steeringTarget=a.__navWaypoint||a.tg;const mv=steeringTarget.clone().sub(a.p);mv.y=0;
@@ -2152,7 +2132,7 @@ function tick(dt){
     // Square map bounds and family home range (5 m per simulation unit).
     const __preClampX=a.p.x,__preClampZ=a.p.z;
     a.p.x=Math.max(-WR+2,Math.min(WR-2,a.p.x));a.p.z=Math.max(-WR+2,Math.min(WR-2,a.p.z));
-    const home=a.homeAnchor||a.p,territory=a.familyMode==='fixed'?15:60,hdx=a.p.x-home.x,hdz=a.p.z-home.z,hd=Math.hypot(hdx,hdz);if(!a.mt&&(a.familyMode==='nomadic'||!a.emergency)&&hd>territory){a.p.x=home.x+hdx/hd*territory;a.p.z=home.z+hdz/hd*territory;a.tg=home.clone();a.navPath=null;}
+    const home=a.homeAnchor||a.p,territory=a.familyMode==='fixed'?15:60,hdx=a.p.x-home.x,hdz=a.p.z-home.z,hd=Math.hypot(hdx,hdz);if((a.familyMode==='nomadic'||!a.emergency)&&hd>territory){a.p.x=home.x+hdx/hd*territory;a.p.z=home.z+hdz/hd*territory;a.tg=home.clone();a.navPath=null;}
     // Reject any boundary/territory correction that would place the animal beyond a cliff.
     if((a.c.mode==='land'||a.c.mode==='amph')&&!a.swimming&&Math.hypot(a.p.x-__preClampX,a.p.z-__preClampZ)>.025&&!canLandTraverse(__preClampX,__preClampZ,a.p.x,a.p.z,a)){
       a.p.x=__preClampX;a.p.z=__preClampZ;a.__moveSpeed=0;a.navPath=null;a.__navWaypoint=null;
@@ -2165,7 +2145,7 @@ function tick(dt){
       if(a.c.mode==='land'&&dP<PR+.6&&!a.swimming){const u=new T.Vector2(a.p.x-PC.x,a.p.z-PC.z).normalize();a.p.x=PC.x+u.x*(PR+.7);a.p.z=PC.z+u.y*(PR+.7)}
       if(Math.hypot(a.p.x,a.p.z)>WR-5){const s=(WR-5.2)/Math.hypot(a.p.x,a.p.z);a.p.x*=s;a.p.z*=s}
       if((a.c.mode==='land'||a.c.mode==='amph')&&!a.swimming){if(a.sp==='Cow'&&Math.max(getY(a.p.x,a.p.z),getY(a.tg.x,a.tg.z))>6){let best=null,bd=1e9;for(let k=0;k<36;k++){const ang=k*Math.PI*2/36,r=12+Math.random()*38,x=a.p.x+Math.cos(ang)*r,z=a.p.z+Math.sin(ang)*r,y=getY(x,z),slope=Math.abs(getY(x+1,z)-getY(x-1,z))+Math.abs(getY(x,z+1)-getY(x,z-1));if(onIsland(x,z)&&y<5&&slope<1.8){const d=Math.hypot(x-a.p.x,z-a.p.z);if(d<bd){bd=d;best=new T.Vector3(x,y,z)}}}if(best)a.tg=best;}if(!onIsland(a.p.x,a.p.z)){const safe=rLand();a.p.x=safe.x;a.p.z=safe.z;a.p.y=getY(safe.x,safe.z)+Math.max(.07,(a.c.sz||.5)*.075);a.tg=familyWanderTarget(a);a.navPath=null;}for(const mt of mountainColliders){const dx=a.p.x-mt.x,dz=a.p.z-mt.z,dd=Math.hypot(dx,dz),rr=mt.r+(a.c.sz*.75);if(dd<rr&&dd>.001){const push=(rr-dd)+.06;a.p.x+=dx/dd*push;a.p.z+=dz/dd*push;}}}
-      const floatBody=a.swimming?waterBodies.find(w=>Math.hypot(a.p.x-w.x,a.p.z-w.z)<w.r*.98):null;const surface=floatBody?waterWaveHeight(floatBody,a.p.x-floatBody.x,a.p.z-floatBody.z,performance.now()*.001):(a.swimTarget?.y??-.18);const terrainY=(sampleWalkSurface(a.p.x,a.p.z)?.y??sampleTerrainY(a.p.x,a.p.z));if(a.swimming)a.p.y=surface-.24+Math.sin(a.ph*1.7)*.025;else if(Number.isFinite(terrainY))a.p.y=terrainY+Math.max(.07,(a.c.sz||.5)*.075);
+      const floatBody=a.swimming?waterBodyAt(a.p.x,a.p.z):null;const surface=a.swimming?(waterSurfaceAt(a.p.x,a.p.z)??(a.swimTarget?.y??-.18)):(a.swimTarget?.y??-.18);const terrainY=(sampleWalkSurface(a.p.x,a.p.z)?.y??sampleTerrainY(a.p.x,a.p.z));if(a.swimming)a.p.y=surface-.24+Math.sin(a.ph*1.7)*.025;else if(Number.isFinite(terrainY))a.p.y=terrainY+Math.max(.07,(a.c.sz||.5)*.075);
     }
   }
 
@@ -2268,11 +2248,10 @@ function applySeasonalChanges(){
   if(lastSeasonApplied===sIdx)return;lastSeasonApplied=sIdx;
   if(sIdx===2){
     // Autumn: flowers scatter dormant seeds before fragile blooms die back.
-    for(const f of flw){if(!f.fruitType&&!f.__autumnSeedsDropped){for(let n=0;n<3;n++)flowerSeedBank.push({tp:f.tp,x:f.p.x+(Math.random()-.5)*8,z:f.p.z+(Math.random()-.5)*8});f.__autumnSeedsDropped=true;}}
+    for(const f of flw){for(let n=0;n<3;n++)flowerSeedBank.push({tp:f.tp,x:f.p.x+(Math.random()-.5)*8,z:f.p.z+(Math.random()-.5)*8})}
     // Autumn: deciduous canopies shed leaves; fragile flowers die back.
     for(const t of trees)if(t.m.userData.deciduous){for(const child of t.m.children)if(child.geometry===treeLeafGeo)child.visible=false;for(const b of (t.m.userData.blossoms||[]))b.visible=false;}
-    const hardyFlowers=new Set(['Iris','Violet','Dandelion','Daisy','Poppy']);
-    for(let i=flw.length-1;i>=0;i--){const f=flw[i],survival=(f.fruitType||hardyFlowers.has(f.tp))?.96:(.25+Math.random()*.10);if(Math.random()>survival){sc.remove(f.m);flw.splice(i,1);}}
+    for(let i=flw.length-1;i>=0;i--){const f=flw[i];if(!['Iris','Violet'].includes(f.tp)){sc.remove(f.m);flw.splice(i,1);}}
   }else if(sIdx===3){for(const t of trees)if(t.m.userData.deciduous){for(const child of t.m.children)if(child.geometry===treeLeafGeo)child.visible=false;for(const b of (t.m.userData.blossoms||[]))b.visible=false;}}
   else if(sIdx===0){
     // Spring: fresh leaves return and flowers bloom across suitable ground.
@@ -2285,36 +2264,28 @@ function advanceSystemClock(dt){
   // weather, or UI subsystem throws while processing its own update.
   if(!(dt>0&&Number.isFinite(dt)))return;
   wTime+=dt*GAME_HOURS_PER_REAL_SECOND;
-  while(wTime>=24){wTime-=24;day++;const nextSeason=seasonIndexForDay(day);if(nextSeason!==sIdx){sIdx=nextSeason;try{applySeasonalChanges();lg('🍃 '+SEASONS[sIdx]+' has arrived!','lm')}catch(e){}}}
+  while(wTime>=24){wTime-=24;day++;if((day-1)%3===0){sIdx=(sIdx+1)%4;try{applySeasonalChanges();lg(`🍃 ${SEASONS[sIdx]} has arrived!`,'lm')}catch(e){}}}
   systemTickCount++;systemTickElapsed+=dt;
   const clock=document.getElementById('c-day');if(clock)clock.textContent=String(day);
-  const season=document.getElementById('c-sea');if(season)season.textContent=seasonLabelForDay(day);
+  const season=document.getElementById('c-sea');if(season){const phase=((day-1)%3+wTime/24)/3,blend=T.MathUtils.smoothstep(phase,.70,1),next=SEASONS[(sIdx+1)%4];season.textContent=blend>.015?`${SEASONS[sIdx]} → ${next} ${Math.round(blend*100)}%`:SEASONS[sIdx];}
   const time=document.getElementById('c-tim');if(time)time.textContent=`${String(Math.floor(wTime)).padStart(2,'0')}:${String(Math.floor((wTime%1)*60)).padStart(2,'0')}`;
   window.__terratownSystemTick=systemTickCount;
 }
 // Independent ecology clock: seed production, tree spread and crop regrowth continue even if another world subsystem errors.
-let ecologyClock=0,treeRecruitmentClock=0,treeRecruitmentWait=720+Math.random()*480;
+let ecologyClock=0;
 function runPlantSystem(dt){
   if(!(dt>0))return;
   for(let fi=flw.length-1;fi>=0;fi--){
-    const f=flw[fi];if(!validPlantGround(f.p.x,f.p.z,1.6)){sc.remove(f.m);flw.splice(fi,1);continue;}f.pollinationClock=(f.pollinationClock||0)+dt;
+    const f=flw[fi];f.pollinationClock=(f.pollinationClock||0)+dt;
     while(f.pollinationClock>=3){f.pollinationClock-=3;f.pollination=Math.max(0,(f.pollination??40)-1);}
+    if(f.pollination<=0){sc.remove(f.m);flw.splice(fi,1);}
   }
   // Floating trees are invalid ecosystem entities: remove them immediately.
-  for(let ti=trees.length-1;ti>=0;ti--){const tr=trees[ti];if(!validPlantGround(tr.p.x,tr.p.z,3.0)){sc.remove(tr.m);trees.splice(ti,1);}}
-  const calendarDay=((day-1)%12)+1;
-  if(calendarDay>=10||calendarDay===1){for(let fi=flw.length-1;fi>=0;fi--){const f=flw[fi];try{if(!f.fruitType&&!f.__lateSeasonSeedsDropped){for(let k=0;k<2;k++){const nx=f.p.clone().add(new T.Vector3((Math.random()-.5)*14,0,(Math.random()-.5)*14));if(validPlantGround(nx.x,nx.z,2.5))flowerSeedBank.push({tp:f.tp,x:nx.x,z:nx.z});}f.__lateSeasonSeedsDropped=true;}}catch(e){console.warn('Flower seed skipped:',e)}}}
-  if(calendarDay===2)for(const f of flw){f.__autumnSeedsDropped=false;f.__lateSeasonSeedsDropped=false;}
-  // Tree recruitment is population-limited, not one new tree per existing tree.
-  // This breaks the previous exponential feedback loop. Mature fruit trees may
-  // still produce occasional blossoms, but only one new tree can establish per
-  // 12–20 real minutes and the wild forest has a soft ceiling of 180 trees.
-  for(const t of trees){try{t.seedTimer=(t.seedTimer||0)+dt;if(t.fruit&&(sIdx===0||sIdx===1)&&t.seedTimer>=(t.seedWait||420)){t.seedTimer=0;t.seedWait=420+Math.random()*300;if(flw.length<300&&Math.random()<.42)addFruitBlossom(t.fruit,t);}}catch(e){console.warn('Tree blossom skipped:',e)}}
-  treeRecruitmentClock+=dt;if(treeRecruitmentClock>=treeRecruitmentWait){treeRecruitmentClock=0;treeRecruitmentWait=720+Math.random()*480;if(trees.length<180&&trees.length){const parent=trees[Math.floor(Math.random()*trees.length)];for(let attempt=0;attempt<18;attempt++){const ang=Math.random()*Math.PI*2,dist=9+Math.random()*13,x=parent.p.x+Math.cos(ang)*dist,z=parent.p.z+Math.sin(ang)*dist;if(!onIsland(x,z)||biomeAt(x,z)!==parent.biome||!validPlantGround(x,z,3.0))continue;if(trees.some(q=>Math.hypot(q.p.x-x,q.p.z-z)<10))continue;if(addTree(new T.Vector3(x,getY(x,z),z)))break;}}} 
-  for(const area of cropAreas){try{if(sIdx===3)continue;area.seedTimer=(area.seedTimer||0)+dt;if(area.seedTimer>=75){area.seedTimer-=75;if(crops.length<300){const a=Math.random()*Math.PI*2,r=2+Math.random()*5,x=area.center.x+Math.cos(a)*r,z=area.center.z+Math.sin(a)*r;if(validPlantGround(x,z,1.8)){const item=['Apple','Orange','Banana','Blueberry','Raspberry','Grapes','Strawberry','Watermelon','Tomato'].includes(area.tp)?addFruitBlossom(area.tp,null,new T.Vector3(x,getY(x,z),z)):addCrop(area.tp,new T.Vector3(x,getY(x,z),z));if(item)area.plants.push(item)}}}}catch(e){}}
-  for(let fi=flw.length-1;fi>=0;fi--){const f=flw[fi];if(!f.fruitType)continue;try{if(f.attachedTree&&!trees.includes(f.attachedTree)){sc.remove(f.m);flw.splice(fi,1);continue;}f.ripen-=dt;const phase=Math.max(.25,Math.min(1,1-f.ripen/200));f.m.scale.setScalar(.72+phase*.38);if(f.ripen<=0){const kind=f.fruitType,tree=f.attachedTree,point=new T.Vector3(f.p.x,getY(f.p.x,f.p.z),f.p.z);sc.remove(f.m);flw.splice(fi,1);addCrop(kind,point,tree);}}catch(e){console.warn('Fruit ripening skipped:',e)}}
-  for(let ci=crops.length-1;ci>=0;ci--){const c=crops[ci];try{const valid=c.attachedTree?trees.includes(c.attachedTree)&&validPlantGround(c.attachedTree.p.x,c.attachedTree.p.z,2.8):validPlantGround(c.p.x,c.p.z,1.7);if(!valid){sc.remove(c.m);crops.splice(ci,1);continue;}c.t=(c.t||0)+dt;c.ripe=1}catch(e){sc.remove(c.m);crops.splice(ci,1)}}
-  ecologyClock+=dt;if(ecologyClock>=2){ecologyClock%=2;for(const list of [grs,ferns,cacti])for(let i=list.length-1;i>=0;i--){const item=list[i];if(!validPlantGround(item.p.x,item.p.z,1.6)){sc.remove(item.m);list.splice(i,1);}}}
+  for(let ti=trees.length-1;ti>=0;ti--){const tr=trees[ti];if(!hasSolidGround(tr.p.x,tr.p.z)){sc.remove(tr.m);trees.splice(ti,1);}}
+  if(sIdx===2){for(let fi=flw.length-1;fi>=0;fi--){const f=flw[fi];try{f.t=(f.t||0)+dt;if(f.t>=(f.seedWait||60)){f.t=0;f.seedWait=60+Math.random()*60;for(let k=0;k<3;k++){const nx=f.p.clone().add(new T.Vector3((Math.random()-.5)*14,0,(Math.random()-.5)*14));if(onIsland(nx.x,nx.z)&&riverDistance(nx.x,nx.z).d>2.5){flowerSeedBank.push({tp:f.tp,x:nx.x,z:nx.z});break}}}}catch(e){console.warn('Flower seed skipped:',e)}}}
+  const treeCountAtStart=trees.length;for(let ti=0;ti<treeCountAtStart;ti++){const t=trees[ti];try{t.seedTimer=(t.seedTimer||0)+dt;if(t.seedTimer>=(t.seedWait||240)){t.seedTimer=0;t.seedWait=240+Math.random()*120;for(let k=0;k<6;k++){const nx=t.p.clone().add(new T.Vector3((Math.random()-.5)*26,0,(Math.random()-.5)*26));if(onIsland(nx.x,nx.z)&&biomeAt(nx.x,nx.z)===t.biome&&riverDistance(nx.x,nx.z).d>2.5){addTree(nx);break}}if(t.fruit&&sIdx!==3&&crops.length<260&&Math.random()<.85){const fp=t.p.clone().add(new T.Vector3((Math.random()-.5)*5,0,(Math.random()-.5)*5));if(onIsland(fp.x,fp.z))addCrop(t.fruit,fp)}}}catch(e){console.warn('Tree seed skipped:',e)}}
+  for(const area of cropAreas){try{if(sIdx===3)continue;area.seedTimer=(area.seedTimer||0)+dt;if(area.seedTimer>=75){area.seedTimer-=75;if(crops.length<300){const a=Math.random()*Math.PI*2,r=2+Math.random()*5,x=area.center.x+Math.cos(a)*r,z=area.center.z+Math.sin(a)*r;if(onIsland(x,z))area.plants.push(addCrop(area.tp,new T.Vector3(x,getY(x,z),z)))}}}catch(e){}}
+  for(const c of crops){try{c.t=(c.t||0)+dt;if(c.seed){if(sIdx!==3){c.growth=(c.growth||0)+dt/210;if(c.growth>=1)matureFruitPlant(c);else c.m.scale.setScalar(.10+c.growth*.25);}else c.m.scale.setScalar(.10);}else if(c.t>95)c.ripe=1}catch(e){}}
 }
 function refreshGlobalStats(){
   // Count the living population directly; visibility toggles must not falsify the totals.
@@ -2347,7 +2318,6 @@ const fieldMapCanvas=document.getElementById('field-map-canvas'),fieldMapCtx=fie
 const clamp01=v=>Math.max(0,Math.min(1,v));
 const mapHex=v=>'#'+Math.max(0,Math.min(0xffffff,Math.round(v))).toString(16).padStart(6,'0');
 function mapWaterAt(x,z){for(const lake of waterBodies){if(lake.irregular){const lx=(x-lake.x)/(lake.r*1.02),lz=(z-lake.z)/(lake.r*.78);if(lx*lx+lz*lz<.94)return true;}else if(Math.hypot(x-lake.x,z-lake.z)<(lake.r||0))return true;}return false;}
-function localWindAt(x,z){const base=Number(window.__ttWindMph??8),elev=Math.max(0,climateAt(x,z).elevation)*.12,variation=Math.sin(x*.04+z*.03)*2.2+Math.cos(z*.027-x*.018)*1.6;return Math.max(0,Math.min(65,base+elev+variation));}
 function localCloudAt(x,z){return clamp01(cloudCover+Math.sin(x*.031+z*.019+day*.11)*.17+Math.cos(z*.027-x*.013+wTime*.2)*.12);}
 function localPrecipitation(local,x,z){const active=local.wet>29;if(!active)return {kind:'None',intensity:0};const intensity=clamp01((local.wet-28)/72);let kind='Rain';if(precipType==='Freezing Rain'&&local.tempF<=34)kind='Freezing Rain';else if(local.tempF<30)kind='Snow';else if(local.tempF<=34)kind='Freezing Rain';else if(local.tempF<=40)kind='Sleet';else if(local.tempF<=43)kind='Wintry Mix';return {kind,intensity};}
 function rainPalette(q){if(q<.025)return 0xffffff;if(q<.14)return 0x00a84f;if(q<.27)return 0x70e000;if(q<.40)return 0xc7ed00;if(q<.53)return 0xffe000;if(q<.66)return 0xffb000;if(q<.80)return 0xff7600;return 0xe51c23;}
@@ -2374,14 +2344,13 @@ if(layer==='simple'){if(mapWaterAt(x,z))color=0x287fa2;}
 else if(layer==='temperature'){const t=Math.max(-20,Math.min(115,local.tempF)),q=(t+20)/135;color=new T.Color().setHSL(.66-q*.66,.82,.48).getHex();}
 else if(layer==='precipitation'){const p=localPrecipitation(local,x,z);color=precipitationColor(p.kind,p.intensity);}
 else if(layer==='clouds'){const q=localCloudAt(x,z);color=new T.Color(0x263b52).lerp(new T.Color(0xffffff),q).getHex();}
-else if(layer==='wind'){const q=clamp01(localWindAt(x,z)/50);color=new T.Color(0x173c91).lerp(new T.Color(0xffe45c),q).getHex();}
 else if(layer==='biological'||layer==='biodiversity'){const cell=eco.cellAt(x,z);if(layer==='biological'){const animalHealth=cell.animals?cell.hp/cell.animals:58,habitat=Math.min(100,cell.plants*13+cell.plantKinds.size*7),score=cell.animals?animalHealth*.78+habitat*.22:habitat*.65+35;color=score>=80?0x16833b:score>=60?0x8edb36:score>=40?0xf0d43a:score>=20?0xef8a32:0xc92727;}else{const richness=cell.species.size*18+cell.plantKinds.size*10+Math.min(25,cell.animals*3)+Math.min(15,cell.plants);const q=clamp01(richness/100);color=new T.Color(0x174d2b).lerp(new T.Color(0xcaff9a),q).getHex();}}
 ctx.fillStyle=mapHex(color);ctx.fillRect(px,py,step,step);}}
 if(layer==='simple')drawSimpleBiomeLabels(ctx,w,h,step);
-// Rivers are visible on the simple and terrain layers. Animal markers are intentionally hidden on the research map.
+// Rivers are visible on the simple and terrain layers; the scientist and wildlife markers remain consistent across layers.
 if(layer==='simple'||layer==='terrain'){ctx.strokeStyle='#62c7df';ctx.lineWidth=2;for(const river of RIVER_PATHS){ctx.beginPath();river.points.forEach((q,i)=>{const x=(q[0]/300+.5)*w,y=(q[1]/300+.5)*h;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();}}
-ctx.strokeStyle='rgba(230,248,238,.38)';ctx.lineWidth=2;ctx.strokeRect(1,1,w-2,h-2);const sx=(scientist.p.x/300+.5)*w,sy=(scientist.p.z/300+.5)*h;ctx.fillStyle='#ffe56b';ctx.beginPath();ctx.arc(sx,sy,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#172b20';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.fillText('N',w-22,22);
-const legends={simple:'Simple · Peach desert, green biomes, blue water',terrain:'Terrain · Elevation and surface detail · refreshes every 10 seconds',temperature:'Temperature · local °F',precipitation:'Precipitation · local type and intensity',clouds:'Cloud cover · darker = fewer clouds, white = more clouds',biological:'Biological Health · ecosystem stability',biodiversity:'Biodiversity · local species and plant variety',wind:'Wind speed · local mph'};const scales={temperature:['linear-gradient(90deg,#1646c7,#21b7db,#62c86b,#f2dc39,#f28b28,#c91f28)',['-20°F','10°F','40°F','70°F','100°F','115°F']],biodiversity:['linear-gradient(90deg,#174d2b,#397d42,#75b85c,#caff9a)',['0','25','50','75','100']],biological:['linear-gradient(90deg,#c92727,#ef8a32,#f0d43a,#8edb36,#16833b)',['0 · critical','25','50','75','100 · stable']],precipitation:['linear-gradient(90deg,#fff,#00a84f,#70e000,#c7ed00,#ffe000,#ffb000,#ff7600,#e51c23)',['0','Light','Moderate','Heavy','Extreme']],wind:['linear-gradient(90deg,#173c91,#238ac4,#53c9c1,#b9e66b,#ffe45c)',['0 mph','12.5','25','37.5','50+ mph']]};const legend=document.getElementById('field-map-legend');if(legend)legend.textContent=(legends[layer]||'Research map')+' · Scientist marker only';const scale=document.getElementById('field-map-scale');if(scale){const entry=scales[layer];scale.innerHTML=entry?'<div style="height:9px;border-radius:6px;background:'+entry[0]+';border:1px solid rgba(255,255,255,.25)"></div><div style="display:flex;justify-content:space-between;gap:4px;color:#d7e8df;font-size:9px;margin-top:3px">'+entry[1].map(v=>'<span>'+v+'</span>').join('')+'</div>':(layer==='clouds'?'<div style="height:9px;border-radius:6px;background:linear-gradient(90deg,#263b52,#fff)"></div><div style="display:flex;justify-content:space-between;color:#d7e8df;font-size:9px;margin-top:3px"><span>Clear</span><span>Overcast</span></div>':'');}}
+ctx.strokeStyle='rgba(230,248,238,.38)';ctx.lineWidth=2;ctx.strokeRect(1,1,w-2,h-2);for(const a of anm){if(!a?.p||a.hp<=0)continue;const x=(a.p.x/300+.5)*w,y=(a.p.z/300+.5)*h;ctx.fillStyle=a.c?.prd?'#ff7777':'#c8f4a5';ctx.fillRect(x-2,y-2,4,4);}const sx=(scientist.p.x/300+.5)*w,sy=(scientist.p.z/300+.5)*h;ctx.fillStyle='#ffe56b';ctx.beginPath();ctx.arc(sx,sy,7,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#172b20';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.font='bold 14px system-ui';ctx.fillText('N',w-22,22);
+const legends={simple:'Simple · Peach desert, green biomes, blue water',terrain:'Terrain · Elevation and surface detail · refreshes every 10 seconds',temperature:'Temperature · local °F · cool blue to hot red',precipitation:'Rain: white none → green very light → lime light → chartreuse light-medium → yellow medium → amber heavy-medium → orange heavy → red very heavy · Snow cyan · Sleet blue · Freezing rain violet · Wintry mix pink',clouds:'Cloud cover · darker = fewer clouds, white = more clouds',biological:'Biological Health · green stable → lime good → yellow moderate → orange severe → red unstable',biodiversity:'Biodiversity · darker green = less variety, lighter green = more variety'};const legend=document.getElementById('field-map-legend');if(legend)legend.textContent=(legends[layer]||'Research map')+' · Yellow marker: scientist';}
 fieldMapLayer?.addEventListener('change',()=>{if(fieldMapLayer.value==='terrain'){terrainMapCache=null;terrainMapCacheAt=0;}drawFieldMap(performance.now(),true)});
 // Achievement tracking and a transparent 0–100 ecosystem-health score.
 const achievementDefs=[
@@ -2513,7 +2482,7 @@ function emergencyAnimalMotion(dt,nowMs){
 (function loop(){
   requestAnimationFrame(loop);
   const now=performance.now(),rawFrameDt=Math.max(0,Math.min((now-lastFrame)/1000,.25)),frameDt=Math.min(rawFrameDt,.05);lastFrame=now;updateScientist(frameDt);if(now-(window.__ttMemoryClock||0)>1800){window.__ttMemoryClock=now;observeAnimalMemory();}
-  if(now-(window.__ttScientistHudAt||0)>450){window.__ttScientistHudAt=now;const local=localWeatherAt(scientist.p.x,scientist.p.z),localLabel=document.getElementById("c-local-weather"),elevLabel=document.getElementById("c-elev"),windLabel=document.getElementById("c-lwind");if(localLabel)localLabel.textContent=local.climate.name+" · "+Math.round(local.wet)+"% precip potential";if(elevLabel)elevLabel.textContent=Math.round(local.climate.elevation*3.28084)+" ft";if(windLabel){const base=Math.round((window.__ttWindMph||0)+Math.max(0,local.climate.elevation)*.12+Math.sin(scientist.p.x*.04+scientist.p.z*.03)*2),dirs=DIRS,baseDir=dirs.indexOf(window.__ttWindDir||"N"),shift=Math.round(Math.sin(scientist.p.x*.012-scientist.p.z*.01)*2);windLabel.textContent=base+" mph "+dirs[(baseDir+shift+8)%8];}const tempLabel=document.getElementById("c-tmp"),weatherLabel=document.getElementById("c-wthr"),precipLabel=document.getElementById("c-prc");if(tempLabel)tempLabel.textContent=Math.round(local.tempF)+"°F";if(weatherLabel)weatherLabel.textContent=local.state;if(precipLabel)precipLabel.textContent=Math.round(local.wet)+"% potential";}drawFieldMap(now);
+  if(now-(window.__ttScientistHudAt||0)>450){window.__ttScientistHudAt=now;const local=localWeatherAt(scientist.p.x,scientist.p.z),localLabel=document.getElementById("c-local-weather"),elevLabel=document.getElementById("c-elev"),windLabel=document.getElementById("c-lwind");if(localLabel)localLabel.textContent=local.state+" · "+local.climate.name+" · "+Math.round(local.tempF)+"°F";if(elevLabel)elevLabel.textContent=Math.round(local.climate.elevation*3.28084)+" ft";if(windLabel){const localWind=Math.round((window.__ttWindMph||0)+Math.max(0,local.climate.elevation)*.12);windLabel.textContent=localWind+" mph "+(window.__ttWindDir||"—");}}drawFieldMap(now);
   try{
     // Fixed-step scheduler: preserve fractional time instead of discarding it every
     // frame, and cap catch-up work so a slow frame cannot create a permanent backlog.
