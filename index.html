@@ -311,10 +311,9 @@ function getY(x,z){
   if(dP<PR+2.5){const t=Math.max(0,Math.min(1,(dP-(PR-1.5))/4));h=T.MathUtils.lerp(-1.4,h,t)}
   const rv=riverDistance(x,z);if(rv.d<rv.width*1.8){const t=Math.max(0,Math.min(1,(rv.d-rv.width*.42)/(rv.width*1.38)));const smooth=t*t*(3-2*t);h-=rv.depth*(1-smooth)}
   for(const peak of mountainPeaks){const d=Math.hypot(x-peak.x,z-peak.z);if(d<peak.r*2.5){const q=d/peak.r;h+=peak.h*Math.exp(-q*q*1.15);}}
-  // Lift the dune field into the terrain profile. Previously the SAND biome's
-  // low-frequency terrain happened to dip below the surrounding ground, making
-  // the whole desert look partially buried. Blend the uplift smoothly at its edge.
-  const desertCenter=biomeDefs.find(b=>b[0]==='SAND'),desertDistance=desertCenter?Math.hypot(x-desertCenter[1],z-desertCenter[2]):1e6;
+  // Raise the desert basin smoothly so desert flora planted from getY() sits on
+  // the same elevated terrain surface instead of appearing sunk into the sand.
+  const desertDistance=Math.hypot(x-91,z+32);
   if(desertDistance<52){const u=Math.max(0,1-desertDistance/52),blend=u*u*(3-2*u);h+=9.5*blend;}
   // Coastal low spots must never sit below the adjacent sea surface. Preserve inland relief,
   // but keep the terrain datum safely above the ocean water plane (-3.15).
@@ -392,7 +391,7 @@ function localWeatherAt(x,z){const c=climateAt(x,z),baseF=Number(window.__ttTemp
 const gGeo=new T.PlaneGeometry(WR*2,WR*2,300,300);gGeo.rotateX(-Math.PI/2);
 const posA=gGeo.attributes.position,cols=new Float32Array(posA.count*3);
 for(let i=0;i<posA.count;i++){
-  const x=posA.getX(i),z=posA.getZ(i),land=onIsland(x,z),rawY=land?getY(x,z):-8.5,edge=land?islandEdgeDistance(x,z):0,beach=land&&biomeAt(x,z)==='SAND',coastAngle=beach?15:30,coastRise=Math.tan(coastAngle*Math.PI/180)*edge,coastFloor=-8.5+coastRise,y=land?(edge<18?Math.max(rawY,coastFloor):rawY):-8.5;posA.setY(i,y);
+  const x=posA.getX(i),z=posA.getZ(i),land=onIsland(x,z),rawY=land?getY(x,z):-8.5,edge=land?islandEdgeDistance(x,z):0,beach=land&&biomeAt(x,z)==='SAND',coastAngle=beach?15:30,coastRise=Math.tan(coastAngle*Math.PI/180)*edge,y=land?Math.min(rawY,-8.5+coastRise):-8.5;posA.setY(i,y);
   const broad=Math.sin(x*.031+z*.019)*.018+Math.cos(x*.047-z*.026)*.014;const fine=Math.sin(x*.73+z*.51)*.012+Math.cos(x*.91-z*.67)*.009+Math.sin(x*1.7+z*1.3)*.004;const n=broad+fine;const region=land?(y>11?'MOUNTAIN':biomeAt(x,z)):'OCEAN';const base=region==='OCEAN'?0x334f4b:(region==='MOUNTAIN'?0x806044:(BIOME_COLORS[region]||0xa4d48b));const c=new T.Color(base);if(land){c.offsetHSL(Math.sin(x*.021-z*.017)*.006,n*.12,n*.22);/* Snow cover is weather-accumulated in updateTerrainWeather; no permanent white terrain tint. */}else c.offsetHSL(0,-.12,-.12);
   cols[i*3]=c.r;cols[i*3+1]=c.g;cols[i*3+2]=c.b;
 }
@@ -596,11 +595,7 @@ function familyWanderTarget(a){const anchor=a.homeAnchor||a.p,range=a.familyMode
 class MinHeap{constructor(){this.a=[]}push(v){const a=this.a;a.push(v);let i=a.length-1;while(i){const p=(i-1)>>1;if(a[p][0]<=v[0])break;a[i]=a[p];i=p}a[i]=v}pop(){const a=this.a;if(!a.length)return null;const top=a[0],v=a.pop();if(a.length){let i=0;while(true){let l=i*2+1,r=l+1,b=i;if(l<a.length&&a[l][0]<a[b][0])b=l;if(r<a.length&&a[r][0]<a[b][0])b=r;if(b===i)break;a[i]=a[b];i=b}a[i]=v}return top}get size(){return this.a.length}}
 const navCell=(x,z)=>`${Math.round(x)},${Math.round(z)}`,navXY=k=>k.split(',').map(Number);
 const navHeightCache=new Map();function navHeight(x,z){const k=navCell(x,z);let y=navHeightCache.get(k);if(y===undefined){y=getY(x,z);navHeightCache.set(k,y);if(navHeightCache.size>120000)navHeightCache.clear();}return y;}function navSlope(x,z){return Math.hypot(navHeight(x+1,z)-navHeight(x-1,z),navHeight(x,z+1)-navHeight(x,z-1))*.5;}
-// Animals keep short-lived, individual memories of failed steps. The next route
-// search treats those cells as obstacles, so repeated failures teach the animal
-// to take a different line instead of pushing into the same obstruction forever.
-function rememberBlockedRoute(a,x,z){if(!a)return;const now=performance.now();if(!(a.routeLessons instanceof Map))a.routeLessons=new Map();const cx=Math.round(x),cz=Math.round(z);for(let dz=-2;dz<=2;dz++)for(let dx=-2;dx<=2;dx++){if(dx*dx+dz*dz>5)continue;const key=navCell(cx+dx,cz+dz);a.routeLessons.set(key,now+180000);}a.routeFailureCount=(a.routeFailureCount||0)+1;a.lastRouteFailure={x,z,at:now};a.navPath=null;a.navIndex=0;a.__navWaypoint=null;a.navRefresh=0;a.__navNextBuild=0;a.__routeReplanAt=now;}
-function navWalkable(x,z,allowWater=false,animal=null){if(Math.abs(x)>WR-3||Math.abs(z)>WR-3)return false;if(allowWater)return true;if(animal?.routeLessons instanceof Map){const now=performance.now(),key=navCell(x,z),until=animal.routeLessons.get(key);if(until&&until>now)return false;if(until)animal.routeLessons.delete(key);}if(!onIsland(x,z)||Math.hypot(x-PC.x,z-PC.z)<=PR+.5)return false;for(const mt of mountainColliders||[]){const rr=mt.r+.8,dx=x-mt.x,dz=z-mt.z;if(dx*dx+dz*dz<rr*rr)return false;}const wb=waterBodyAt(x,z),rv=riverDistance(x,z),inWater=!!wb||(rv.width>0&&rv.d<rv.width*.72);if(inWater&&!window.__ttIceActive)return true;const slope=navSlope(x,z);const limit=animal?.sp==='Cow'?1.05:animal?.sp==='Sheep'||animal?.sp==='Deer'||animal?.sp==='Horse'?1.55:animal?.sp==='Pig'?1.9:2.35;return slope<limit;}
+function navWalkable(x,z,allowWater=false,animal=null){if(Math.abs(x)>WR-3||Math.abs(z)>WR-3)return false;if(allowWater)return true;if(!onIsland(x,z)||Math.hypot(x-PC.x,z-PC.z)<=PR+.5)return false;const wb=waterBodyAt(x,z),rv=riverDistance(x,z),inWater=!!wb||(rv.width>0&&rv.d<rv.width*.72);if(inWater&&!window.__ttIceActive)return true;const slope=navSlope(x,z);const limit=animal?.sp==='Cow'?1.05:animal?.sp==='Sheep'||animal?.sp==='Deer'||animal?.sp==='Horse'?1.55:animal?.sp==='Pig'?1.9:2.35;return slope<limit;}
 function bidirectionalDijkstra(start,target,allowWater=false,animal=null){
   let sx=Math.round(start.x),sz=Math.round(start.z),tx=Math.round(target.x),tz=Math.round(target.z);
   if(!navWalkable(tx,tz,allowWater,animal)){let best=null,bd=Infinity;for(let r=1;r<=48;r++)for(let k=0;k<24;k++){const a=k*Math.PI/12,x=tx+Math.round(Math.cos(a)*r),z=tz+Math.round(Math.sin(a)*r);if(navWalkable(x,z,false,animal)){const d=(x-tx)**2+(z-tz)**2;if(d<bd){bd=d;best=[x,z]}}}if(best){tx=best[0];tz=best[1]}}
@@ -614,9 +609,7 @@ function bidirectionalDijkstra(start,target,allowWater=false,animal=null){
   const treePenalty=(x,z)=>treeCosts.get(navCell(x,z))||0;
   const heaps=[new MinHeap(),new MinHeap()],dist=[new Map([[sk,0]]),new Map([[tk,0]])],prev=[new Map(),new Map()],done=[new Set(),new Set()];heaps[0].push([0,sk]);heaps[1].push([0,tk]);let meet=null,best=Infinity,dirs=[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[1,1,Math.SQRT2],[1,-1,Math.SQRT2],[-1,1,Math.SQRT2],[-1,-1,Math.SQRT2]],guard=0;
   while(heaps[0].size&&heaps[1].size&&guard++<(window.__ttNavExpansionCap||65000)){const side=heaps[0].size<=heaps[1].size?0:1,[cost,key]=heaps[side].pop();if(done[side].has(key)||cost!==dist[side].get(key))continue;done[side].add(key);if(dist[1-side].has(key)){const total=cost+dist[1-side].get(key);if(total<best){best=total;meet=key}}if(cost>best)break;const [x,z]=navXY(key);for(const [dx,dz,w] of dirs){const nx=x+dx,nz=z+dz;if(nx<minX||nx>maxX||nz<minZ||nz>maxZ||!navWalkable(nx,nz,allowWater,animal))continue;if(dx&&dz&&(!navWalkable(x+dx,z,allowWater,animal)||!navWalkable(x,z+dz,allowWater,animal)))continue;const nk=navCell(nx,nz),slope=Math.abs(navHeight(nx,nz)-navHeight(x,z)),grade=Math.abs(slope),nd=cost+w+treePenalty(nx,nz)+grade*4.2;if(nd<(dist[side].get(nk)??Infinity)){dist[side].set(nk,nd);prev[side].set(nk,key);heaps[side].push([nd,nk]);if(dist[1-side].has(nk)){const total=nd+dist[1-side].get(nk);if(total<best){best=total;meet=nk}}}}}
-  // Never fall back to a straight-line route through a known obstruction.
-  // Holding at the start lets the AI choose a different goal on its next tick.
-  if(!meet)return [new T.Vector3(sx,getY(sx,sz),sz)];
+  if(!meet)return [new T.Vector3(tx,getY(tx,tz),tz)];
   const left=[];let k=meet;while(k&&k!==sk){left.push(k);k=prev[0].get(k)}left.push(sk);left.reverse();const right=[];k=meet;while(k&&k!==tk){k=prev[1].get(k);if(k)right.push(k)}const keys=left.concat(right),path=[];for(let i=0;i<keys.length;i++){const [x,z]=navXY(keys[i]);path.push(new T.Vector3(x,getY(x,z),z))}return path;
 }
 // Stagger expensive terrain routes across animals to avoid synchronized Dijkstra bursts.
@@ -1745,7 +1738,6 @@ function moveAnimalFacing(a,target,dt,speed,turnRate=5){
   const nx=a.p.x+Math.sin(a.__heading)*step,nz=a.p.z+Math.cos(a.__heading)*step;
   const nextWater=(a.c?.mode==='land'||a.c?.mode==='amph')?openWaterAt(nx,nz):null;
   if((a.c?.mode==='land'||a.c?.mode==='amph')&&!a.swimming&&!nextWater&&!canLandTraverse(a.p.x,a.p.z,nx,nz,a)){
-    rememberBlockedRoute(a,nx,nz);
     a.__moveSpeed=0;a.__navWaypoint=null;a.navPath=null;a.__blockedAt=performance.now();
     // Keep the body on the last valid triangle; never invent a floor below a cliff.
     const gy=sampleWalkSurface(a.p.x,a.p.z)?.y??sampleTerrainY(a.p.x,a.p.z);if(Number.isFinite(gy))a.p.y=gy+Math.max(.07,(a.c?.sz||.5)*.075);
