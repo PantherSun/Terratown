@@ -263,11 +263,11 @@ Flamingo:{col:0xe78c9c,sz:.72,spd:4.2,mode:'amph',prd:0,b:['Α','Β','Γ','Δ'],
 };
 
 const FLW={
-  Sunflower:{col:0xffd166,s0:70,s1:100,h:1.4,fx:'hunger'},Dandelion:{col:0xffe66d,s0:55,s1:95,h:.55,fx:'hunger'},
-  Rose:{col:0xef476f,s0:38,s1:75,h:.85,fx:'fert'},Daisy:{col:0xffffff,s0:25,s1:85,h:.65,fx:'sleep'},
-  Iris:{col:0x4361ee,s0:15,s1:48,h:.8,fx:'calm'},Violet:{col:0x9b5de5,s0:0,s1:35,h:.45,fx:'thirst'},
-  Hibiscus:{col:0xf15bb5,s0:35,s1:78,h:1.05,fx:'calm'},
-  Poppy:{col:0xe63946,s0:42,s1:88,h:.72,fx:'calm'},Hyacinth:{col:0x7864c8,s0:18,s1:66,h:.62,fx:'calm'}
+  Sunflower:{col:0xffd166,s0:70,s1:100,h:1.4,fx:'hunger',hardy:false},Dandelion:{col:0xffe66d,s0:55,s1:95,h:.55,fx:'hunger',hardy:false},
+  Rose:{col:0xef476f,s0:38,s1:75,h:.85,fx:'fert',hardy:false},Daisy:{col:0xffffff,s0:25,s1:85,h:.65,fx:'sleep',hardy:false},
+  Iris:{col:0x4361ee,s0:15,s1:48,h:.8,fx:'calm',hardy:true},Violet:{col:0x9b5de5,s0:0,s1:35,h:.45,fx:'thirst',hardy:true},
+  Hibiscus:{col:0xf15bb5,s0:35,s1:78,h:1.05,fx:'calm',hardy:false},
+  Poppy:{col:0xe63946,s0:42,s1:88,h:.72,fx:'calm',hardy:false},Hyacinth:{col:0x7864c8,s0:18,s1:66,h:.62,fx:'calm',hardy:false}
 };
 const FOOD={Carrot:{col:0xf28c28,kind:'root',diet:['Cow','Rabbit','Raccoon','Bear','Pig','Horse']},Apple:{col:0xd94343,kind:'tree',diet:['Cat','Dog','Fox','Raccoon','Bear','Cow','Pig','Horse']},Potato:{col:0xc7a36a,kind:'root',diet:['Cow','Chicken','Raccoon','Bear','Pig','Horse']},Wheat:{col:0xd9b44a,kind:'grain',diet:['Chicken','Cow','Mouse','Bear']},Watermelon:{col:0x2e9d50,kind:'vine',diet:['Cow','Dog','Fox','Raccoon','Bear']},Orange:{col:0xf28c28,kind:'tree',diet:['Cat','Dog','Raccoon','Bear','Cow','Pig','Horse']},Blueberry:{col:0x4267b2,kind:'bush',diet:['Fox','Raccoon','Bear','Chicken','Rabbit']},Raspberry:{col:0xd94b76,kind:'bush',diet:['Fox','Raccoon','Bear','Chicken','Rabbit']},Tomato:{col:0xe34b3f,kind:'vine',diet:['Cow','Dog','Fox','Raccoon','Bear']},Grapes:{col:0x7652a8,kind:'vine',diet:['Fox','Raccoon','Bear','Chicken','Rabbit']},Banana:{col:0xf4d35e,kind:'tree',diet:['Raccoon','Bear','Cow','Pig']},Strawberry:{col:0xe63946,kind:'bush',diet:['Fox','Raccoon','Bear','Chicken','Rabbit','Pig']}};
 const SEASONS=['Spring','Summer','Autumn','Winter'],DIRS=['N','NE','E','SE','S','SW','W','NW'];
@@ -767,7 +767,7 @@ function addFlower(tp,p){if(flw.length>=360)return null;const c=FLW[tp];if(!c||!
   for(let k=0;k<petals;k++){const a=k/petals*Math.PI*2,petal=new T.Mesh(new T.SphereGeometry(1,10,7),petalMat);if(tp==='Hyacinth'){const row=Math.floor(k/7),ang=(k%7)/7*Math.PI*2;petal.scale.set(.065,.065,.075);petal.position.set(Math.cos(ang)*(.075+row*.025),c.h*.58+row*.105,Math.sin(ang)*(.075+row*.025));}else{petal.scale.set(tp==='Poppy'?.145:.095,tp==='Poppy'?.055:.045,tp==='Sunflower'?.22:tp==='Poppy'?.16:.19);petal.position.set(Math.cos(a)*(tp==='Poppy'?.13:.17),c.h+(tp==='Poppy'?.015:0),Math.sin(a)*(tp==='Poppy'?.13:.17));}petal.rotation.y=-a;g.add(petal);}
   const hd=new T.Mesh(new T.SphereGeometry(.105,12,9),centerMat);hd.position.y=c.h+.015;g.add(hd);
   for(let k=0;k<2;k++){const leaf=new T.Mesh(new T.SphereGeometry(1,8,6),new T.MeshStandardMaterial({color:0x4d874b,roughness:.95}));leaf.scale.set(.17,.045,.075);leaf.position.set(k?-.12:.12,c.h*.48,.015);leaf.rotation.z=k?.45:-.45;g.add(leaf);}
-  g.position.set(p.x,getY(p.x,p.z),p.z);sc.add(g);flw.push({tp,c,m:g,p:g.position,t:Math.random()*6,seedWait:60+Math.random()*60,pollination:40,pollinationClock:0})}
+  g.position.set(p.x,getY(p.x,p.z),p.z);sc.add(g);flw.push({tp,c,m:g,p:g.position,t:Math.random()*6,seedWait:60+Math.random()*60,pollination:40,pollinationClock:0,hardy:!!c.hardy})}
 function addCrop(tp,p){
  const d=FOOD[tp],g=new T.Group(),green=new T.MeshStandardMaterial({color:0x477a39,roughness:.95}),fruitMat=new T.MeshStandardMaterial({color:d.col,roughness:.68}),seedFruit=['Apple','Orange','Banana','Blueberry','Raspberry','Grapes','Strawberry','Watermelon','Tomato'].includes(tp);
  if(seedFruit){const seed=new T.Mesh(new T.SphereGeometry(.075,8,6),new T.MeshStandardMaterial({color:0x6d5135,roughness:1}));seed.position.y=.012;seed.scale.set(.82,.34,.82);g.add(seed);}
@@ -1294,8 +1294,9 @@ setLoad(8,'Preparing terrain & water…');await yieldFrame();
 await spawnBatch(48,()=>addGrass(rLand()),3,9,'Growing ground cover',6);
 await spawnBatch(16,()=>addSeaGrass(rPond()),9,13,'Planting aquatic grasses');
 // Starting ecosystem: diverse passive wildlife plus a rare predator population.
-const flowerJobs=biomeDefs.flatMap(b=>{const types=(BIOME_FLOWERS[b[0]]||Object.keys(FLW)).filter(tp=>FLW[tp]);return types.flatMap(tp=>Array.from({length:3},()=>()=>addFlower(tp,randomBiomePoint(b[0]))))});
-await spawnBatch(flowerJobs.length,i=>flowerJobs[i](),13,34,'Planting flowers',10);
+const starterFlowerTypes=['Dandelion','Daisy','Rose','Iris','Violet','Poppy','Hyacinth','Sunflower'];
+const flowerJobs=Array.from({length:8},(_,i)=>()=>addFlower(starterFlowerTypes[i],randomBiomePoint((BIOME_FLOWERS[biomeDefs[i%biomeDefs.length][0]]?biomeDefs[i%biomeDefs.length][0]:'PLAINS'))));
+await spawnBatch(flowerJobs.length,i=>flowerJobs[i](),13,34,'Planting 8 starter flowers',10);
 const cropJobs=Object.keys(FOOD).flatMap(tp=>Array.from({length:7},()=>()=>addCropArea(tp,randomFoodPoint(tp))));
 await spawnBatch(cropJobs.length,i=>cropJobs[i](),34,53,'Growing food fields',8);
 addNest(rLand());addNest(rLand());addInsect('Caterpillar',rLand());addInsect('Butterfly',rLand());
@@ -1626,10 +1627,10 @@ const SPECIES_GRASS_DIET=new Set(['Deer','Rabbit','Cow','Chicken','Bear','Sheep'
 function animalCanEatCrop(a,c){return !!a&&!!c&&(SPECIES_DIET[a.sp]||[]).includes(c.tp);}
 function animalCanEatFlower(a,f){return !!a&&!!f&&(SPECIES_FLOWER_DIET[a.sp]||[]).includes(f.tp);}
 function animalCanEatGrass(a,g){return !!g?.edible&&SPECIES_GRASS_DIET.has(a.sp);}
-function nearestMeal(a){let best=null,bestD=Infinity;const consider=(o,arr)=>{if(!o?.p)return;const dx=o.p.x-a.p.x,dz=o.p.z-a.p.z,d=dx*dx+dz*dz;if(d>=bestD)return;best={o,arr};bestD=d;};for(const c of crops)if(c.ripe!==0&&animalCanEatCrop(a,c))consider(c,crops);for(const f of flw)if(animalCanEatFlower(a,f))consider(f,flw);for(const g of grs)if(animalCanEatGrass(a,g))consider(g,grs);if(a.sp==='Fish'||a.sp==='Flamingo')for(const g of sgr)consider(g,sgr);return best}
+function nearestMeal(a){let best=null,bestD=Infinity;const consider=(o,arr)=>{if(!o?.p)return;const dx=o.p.x-a.p.x,dz=o.p.z-a.p.z,d=dx*dx+dz*dz;if(d>=bestD)return;best={o,arr};bestD=d;};if(a.sp==='Fish'||a.sp==='Flamingo'){for(const g of sgr)consider(g,sgr);return best;}if(a.sp==='Hummingbird'){for(const f of flw)if(sIdx!==3||f.tp==='Iris')consider(f,flw);return best;}for(const c of crops)if(c.ripe!==0&&animalCanEatCrop(a,c))consider(c,crops);for(const f of flw)if(animalCanEatFlower(a,f))consider(f,flw);for(const g of grs)if(animalCanEatGrass(a,g))consider(g,grs);return best}
 function applyFocusedNeedPath(a,dt){
   if(!a?.p||!a?.tg||!a.b||a.__carryingFood||a.sleeping||a.emergency||a.__movePriority==='urgent')return;
-  if(a.sp==='Hummingbird'&&flw.length){
+  if(a.sp==='Hummingbird'&&flw.length&&Number(a.b?.u??0)<30){
     let bloom=null,best=Infinity;
     for(const f of flw){const d=a.p.distanceToSquared(f.p);if(d<best){best=d;bloom=f;}}
     if(bloom){
@@ -2023,7 +2024,7 @@ function tick(dt){
         burst(a.p.clone().add(new T.Vector3(0,.55,0)),0xc9a46b,8);
       }
     }
-    else if((a.b.u>48||a.__activeSinceMeal>=120) && !(a.c.prd&&a.st.startsWith('Hunting '))){
+    else if((a.b.u>28||a.__activeSinceMeal>=45) && !(a.c.prd&&a.st.startsWith('Hunting '))){
       a.st='Foraging';
       // Foraging uses species-compatible plants and crops; predators do not treat every bloom as food.
       // Select the nearest edible item in one pass. The old filter/map/sort chain
@@ -2044,7 +2045,7 @@ function tick(dt){
           else a.tg=fd.p.clone();
           a.tg.y=getY(a.tg.x,a.tg.z)+3.2;
         }else a.tg=fd.p.clone();
-        const reached=useGroundDistance?groundDist(fd)<(a.sp==='Hummingbird'?2.8:a.sp==='Fish'?2.6:2.2):a.p.distanceTo(fd.p)<1.25;
+        const reached=groundDist(fd)<(a.sp==='Hummingbird'?2.8:a.sp==='Fish'?2.6:2.35);
         if(reached){
           if(FOOD[fd.tp]){
             // Eat at the harvest site; no long carry-home detour can strand a hungry animal.
@@ -2053,7 +2054,7 @@ function tick(dt){
             sc.remove(fd.m);a.eatAnim=.85;a.moveMode='Eating';a.st='Eating '+fd.tp;a.b.u=Math.max(0,a.b.u-58);a.__activeSinceMeal=0;a.b.r=Math.min(100,a.b.r+8);a.__focusNeed=null;a.__focusTarget=null;
           }else{
             a.eatAnim=.72;a.moveMode='Eating';a.st=a.sp==='Hummingbird'?'Drinking nectar':'Eating';burst(a.p.clone().add(new T.Vector3(0,.55,0)),a.sp==='Hummingbird'?0xffd166:0xc9a46b,6);
-            a.b.u=Math.max(0,a.b.u-(a.sp==='Hummingbird'?52:a.c.prd?32:45));a.__activeSinceMeal=0;
+            a.b.u=Math.max(0,a.b.u-(a.sp==='Hummingbird'?52:a.c.prd?32:45));a.__activeSinceMeal=0;a.__focusNeed=null;a.__focusTarget=null;
             if(fd.tp==='Rose')a.b.r=Math.min(100,a.b.r+25);
             sc.remove(fd.m);const idx=food.arr.indexOf(fd);if(idx>=0)food.arr.splice(idx,1);
             if(a.sp==='Fish'){a.b.oxygen=Math.min(100,(a.b.oxygen??80)+28);a.st='Grazing seagrass · oxygen restored';}else if(a.sp==='Hummingbird')a.st='Drinking nectar';
@@ -2253,10 +2254,14 @@ function applySeasonalChanges(){
   if(sIdx===2){
     // Autumn: flowers scatter dormant seeds before fragile blooms die back.
     for(const f of flw){for(let n=0;n<3;n++)flowerSeedBank.push({tp:f.tp,x:f.p.x+(Math.random()-.5)*8,z:f.p.z+(Math.random()-.5)*8})}
-    // Autumn: deciduous canopies shed leaves; fragile flowers die back.
+    // Autumn: flowers set seed before winter; do not remove them early.
     for(const t of trees)if(t.m.userData.deciduous){for(const child of t.m.children)if(child.geometry===treeLeafGeo)child.visible=false;for(const b of (t.m.userData.blossoms||[]))b.visible=false;}
-    for(let i=flw.length-1;i>=0;i--){const f=flw[i];if(!['Iris','Violet'].includes(f.tp)){sc.remove(f.m);flw.splice(i,1);}}
-  }else if(sIdx===3){for(const t of trees)if(t.m.userData.deciduous){for(const child of t.m.children)if(child.geometry===treeLeafGeo)child.visible=false;for(const b of (t.m.userData.blossoms||[]))b.visible=false;}}
+  }else if(sIdx===3){
+    for(const t of trees)if(t.m.userData.deciduous){for(const child of t.m.children)if(child.geometry===treeLeafGeo)child.visible=false;for(const b of (t.m.userData.blossoms||[]))b.visible=false;}
+    // Day 1 is the protected starting winter. Every later winter tests each
+    // flower independently: 80% survival if hardy, 30% otherwise.
+    if(day>1){let survived=0,lost=0;for(let i=flw.length-1;i>=0;i--){const f=flw[i],chance=f.hardy?.80:.30;if(Math.random()>chance){sc.remove(f.m);flw.splice(i,1);lost++;}else survived++;}lg(`❄️ Winter flower check · ${survived} survived, ${lost} did not (${survived+lost} tested)`,'lm');}
+  }
   else if(sIdx===0){
     // Spring: fresh leaves return and flowers bloom across suitable ground.
     for(const t of trees)if(t.m.userData.deciduous){for(const child of t.m.children)if(child.geometry===treeLeafGeo)child.visible=true;for(const b of (t.m.userData.blossoms||[]))b.visible=true;}
