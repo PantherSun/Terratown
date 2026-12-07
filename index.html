@@ -762,12 +762,12 @@ function addInsect(stage,p){
   const obj={st:stage,m:g,p:new T.Vector3(p.x,getY(p.x,p.z)+.08,p.z),t:0,tg:rLand(),eat:0};ins.push(obj);return obj;
 }
 function addFlower(tp,p){if(flw.length>=360)return null;const c=FLW[tp];if(!c||!p||!Number.isFinite(p.x)||!Number.isFinite(p.z)){console.warn('Skipped invalid flower type or position:',tp);return null;}const g=new T.Group(),st=new T.Mesh(new T.CylinderGeometry(.025,.055,c.h,7),new T.MeshStandardMaterial({color:0x356b42,roughness:.94}));st.position.y=c.h/2;g.add(st);
-  const petalMat=new T.MeshStandardMaterial({color:c.col,roughness:.78,side:T.DoubleSide}),centerMat=new T.MeshStandardMaterial({color:tp==='Daisy'||tp==='Sunflower'?0xd69a32:0x6b4930,roughness:.86});
+  const petalMat=new T.MeshStandardMaterial({color:c.col,roughness:.78,side:T.DoubleSide}),centerMat=new T.MeshStandardMaterial({color:tp==='Daisy'||tp==='Sunflower'?0xd69a32:0x6b4930,roughness:.86});petalMat.userData.healthyColor=new T.Color(c.col);centerMat.userData.healthyColor=new T.Color(tp==='Daisy'||tp==='Sunflower'?0xd69a32:0x6b4930);petalMat.userData.witherColor=new T.Color(0x85877f);centerMat.userData.witherColor=new T.Color(0x777970);
   const petals=tp==='Sunflower'?16:tp==='Daisy'?12:tp==='Hibiscus'?5:tp==='Poppy'?6:tp==='Hyacinth'?28:7;
   for(let k=0;k<petals;k++){const a=k/petals*Math.PI*2,petal=new T.Mesh(new T.SphereGeometry(1,10,7),petalMat);if(tp==='Hyacinth'){const row=Math.floor(k/7),ang=(k%7)/7*Math.PI*2;petal.scale.set(.065,.065,.075);petal.position.set(Math.cos(ang)*(.075+row*.025),c.h*.58+row*.105,Math.sin(ang)*(.075+row*.025));}else{petal.scale.set(tp==='Poppy'?.145:.095,tp==='Poppy'?.055:.045,tp==='Sunflower'?.22:tp==='Poppy'?.16:.19);petal.position.set(Math.cos(a)*(tp==='Poppy'?.13:.17),c.h+(tp==='Poppy'?.015:0),Math.sin(a)*(tp==='Poppy'?.13:.17));}petal.rotation.y=-a;g.add(petal);}
   const hd=new T.Mesh(new T.SphereGeometry(.105,12,9),centerMat);hd.position.y=c.h+.015;g.add(hd);
   for(let k=0;k<2;k++){const leaf=new T.Mesh(new T.SphereGeometry(1,8,6),new T.MeshStandardMaterial({color:0x4d874b,roughness:.95}));leaf.scale.set(.17,.045,.075);leaf.position.set(k?-.12:.12,c.h*.48,.015);leaf.rotation.z=k?.45:-.45;g.add(leaf);}
-  g.position.set(p.x,getY(p.x,p.z),p.z);sc.add(g);flw.push({tp,c,m:g,p:g.position,t:Math.random()*6,seedWait:60+Math.random()*60,pollination:40,pollinationClock:0,hardy:!!c.hardy})}
+  g.position.set(p.x,getY(p.x,p.z),p.z);sc.add(g);flw.push({tp,c,m:g,p:g.position,t:Math.random()*6,seedWait:60+Math.random()*60,pollination:40,pollinationClock:0,hardy:!!c.hardy,petalMat,centerMat,dayOneProtected:true})}
 function addCrop(tp,p){
  const d=FOOD[tp],g=new T.Group(),green=new T.MeshStandardMaterial({color:0x477a39,roughness:.95}),fruitMat=new T.MeshStandardMaterial({color:d.col,roughness:.68}),seedFruit=['Apple','Orange','Banana','Blueberry','Raspberry','Grapes','Strawberry','Watermelon','Tomato'].includes(tp);
  if(seedFruit){const seed=new T.Mesh(new T.SphereGeometry(.075,8,6),new T.MeshStandardMaterial({color:0x6d5135,roughness:1}));seed.position.y=.012;seed.scale.set(.82,.34,.82);g.add(seed);}
@@ -1106,6 +1106,29 @@ function makeAnimalMesh(sp,nm,gn,gender,phenotype){
     ball(0,.72,.91,.25,.20,.20,pink);for(const side of [-1,1]){ball(side*.12,.73,1.075,.045,.05,.025,dark);const ear=ball(side*.29,1.13,.54,.16,.23,.09,coat);ear.rotation.z=-side*.38;leg(side*.34,-.48);leg(side*.34,.43);}
     const tail=capsule(0,.72,-.83,.045,.28,coat,Math.PI/2);tail.rotation.z=.7;limbs.push(tail);eyes(1.0,.83,.21,black,.045);
   }
+  else if(sp==='Flamingo'){
+    // Flamingo: oversized rounded pink body, two long delicate legs, an S-curved neck,
+    // round head, two visible eyes and a white bill with a black downturned tip.
+    ball(0,.91,-.04,.72,.66,.82,pink);
+    // Long, slender paired legs extend from the belly to the ground.
+    for(const side of [-1,1]){
+      const legBone=capsule(side*.27,.34,-.10,.026,.72,orange,0,side*.025);limbs.push(legBone);
+      const foot=capsule(side*.27,.035,.10,.025,.19,orange,Math.PI/2);limbs.push(foot);
+    }
+    // Neck segments overlap smoothly and curve forward like a natural flamingo S.
+    const n1=capsule(0,1.34,.43,.105,.42,pink,-.42,.03);
+    const n2=capsule(0,1.68,.66,.095,.40,pink,.42,-.02);
+    const n3=capsule(0,1.99,.72,.085,.28,pink,-.12,0);
+    ball(0,2.13,.77,.19,.18,.20,pink);
+    // Two eyes, one on each side of the round head.
+    for(const side of [-1,1]){
+      ball(side*.145,2.16,.84,.045,.045,.035,black);
+      ball(side*.157,2.176,.868,.014,.014,.012,white);
+    }
+    // White upper bill and distinctive black, gently hooked tip.
+    const whiteBill=capsule(0,2.07,1.00,.058,.24,white,Math.PI/2);
+    const blackTip=cone(0,2.045,1.17,.052,.16,black,Math.PI/2,Math.PI);
+  }
   else if(['Lynx','Coyote','Badger','Crocodile','Moose','Bison','Capybara','Turtle','Squirrel','Goose'].includes(sp)){
     // Procedural species silhouettes: distinct proportions, heads, tails, horns/shell and limbs.
     const aquatic=sp==='Crocodile'||sp==='Capybara'||sp==='Turtle';
@@ -1117,7 +1140,6 @@ function makeAnimalMesh(sp,nm,gn,gender,phenotype){
     else if(sp==='Goose'){ball(0,.69,-.06,.36,.40,.62,coat);const neck=capsule(0,1.12,.42,.12,.64,coat,-.20);ball(0,1.47,.66,.19,.16,.22,coat);cone(0,1.43,.88,.07,.24,orange,Math.PI/2);}
     else if(sp==='Beaver'){ball(0,.67,-.05,.50,.38,.76,coat);ball(0,.82,.63,.29,.26,.34,coat);ball(0,.70,.92,.20,.12,.24,dark);ball(0,.30,-.88,.32,.10,.52,dark);for(const side of [-1,1]){leg(side*.29,-.43);leg(side*.29,.43);}}
     else if(sp==='Hedgehog'){ball(0,.58,-.04,.43,.34,.58,coat);ball(0,.70,.50,.25,.22,.30,coat);ball(0,.64,.76,.16,.12,.20,white);for(let k=0;k<34;k++){const ang=k*2.399,yy=.58+Math.sin(ang)*.25,zz=-.04+Math.cos(ang)*.43;cone(Math.cos(ang)*.34,yy,zz,.035,.24,dark,Math.PI/2-Math.sin(ang)*.45,Math.cos(ang)*.6);}for(const side of [-1,1])leg(side*.25,-.36);}
-    else if(sp==='Flamingo'){ball(0,.82,-.08,.32,.34,.56,coat);for(let ring=0;ring<3;ring++)for(let k=0;k<9;k++){const ang=k*Math.PI*2/9+ring*.18,feather=ball(Math.cos(ang)*(.22+ring*.025),.82+Math.sin(ang)*.19,-.10+Math.sin(ang)*.35,.105,.10,.18,ring===1?pink:coat);feather.rotation.y=-ang;}capsule(0,1.30,.38,.072,.72,coat,-.20);ball(0,1.68,.65,.17,.15,.19,pink);capsule(0,1.53,.79,.045,.22,orange,.35);const billTip=cone(0,1.43,.92,.045,.22,dark,Math.PI/2);billTip.rotation.x=Math.PI/2;for(const side of [-1,1]){const legPart=capsule(side*.12,.25,-.03,.025,.72,orange);limbs.push(legPart);}}
     else {ball(0,.98,.56,.28,.27,.32,coat);ball(0,.86,.83,.14,.12,.20,coat);if(sp==='Lynx'){for(const side of [-1,1])cone(side*.19,1.31,.55,.065,.30,dark); }if(sp==='Squirrel'){const tail=ball(0,.82,-.75,.27,.32,.52,coat);tail.rotation.x=-.45;}if(sp==='Badger'){ball(0,1.02,.76,.20,.10,.29,white);} }
     for(const side of [-1,1]){if(sp!=='Goose')leg(side*(sp==='Bison'||sp==='Moose'?.39:.29),-.48);leg(side*(sp==='Bison'||sp==='Moose'?.39:.29),.46);}
     eyes(sp==='Goose'?1.49:sp==='Turtle'?.54:1.02,sp==='Goose'?.72:sp==='Turtle'?.91:.82,sp==='Turtle'?.115:.17,black,.04);
@@ -1295,9 +1317,9 @@ setLoad(8,'Preparing terrain & water…');await yieldFrame();
 await spawnBatch(48,()=>addGrass(rLand()),3,9,'Growing ground cover',6);
 await spawnBatch(16,()=>addSeaGrass(rPond()),9,13,'Planting aquatic grasses');
 // Starting ecosystem: diverse passive wildlife plus a rare predator population.
-const starterFlowerTypes=['Dandelion','Daisy','Rose','Iris','Violet','Poppy','Hyacinth','Sunflower'];
-const flowerJobs=Array.from({length:8},(_,i)=>()=>addFlower(starterFlowerTypes[i],randomBiomePoint((BIOME_FLOWERS[biomeDefs[i%biomeDefs.length][0]]?biomeDefs[i%biomeDefs.length][0]:'PLAINS'))));
-await spawnBatch(flowerJobs.length,i=>flowerJobs[i](),13,34,'Planting 8 starter flowers',10);
+const starterFlowerTypes=Object.keys(FLW);
+const flowerJobs=starterFlowerTypes.flatMap(tp=>Array.from({length:8},()=>()=>{const habitats=Object.keys(BIOME_FLOWERS).filter(b=>BIOME_FLOWERS[b].includes(tp));const biome=habitats.length?habitats[Math.floor(Math.random()*habitats.length)]:'PLAINS';return addFlower(tp,randomBiomePoint(biome));}));
+await spawnBatch(flowerJobs.length,i=>flowerJobs[i](),13,34,`Planting 8 of each flower kind (${flowerJobs.length} total)`,10);
 const cropJobs=Object.keys(FOOD).flatMap(tp=>Array.from({length:5},()=>()=>addCropArea(tp,randomFoodPoint(tp))));
 await spawnBatch(cropJobs.length,i=>cropJobs[i](),34,53,'Planting 10 pieces of each food',8);for(const starterFood of crops){if(starterFood.seed)matureFruitPlant(starterFood);}
 addNest(rLand());addNest(rLand());addInsect('Caterpillar',rLand());addInsect('Butterfly',rLand());
@@ -1462,9 +1484,9 @@ function renderAnimalDirectory(){
 let cameraFollowAnimal=null,cameraFollowInitialized=false;
 const cameraFollowTarget=new T.Vector3();
 function selectAnimal(a){
-  if(!a||!a.m)return;sel=a;a.m.visible=true;const inspectorName=document.getElementById('inspector-animal-name');if(inspectorName)inspectorName.textContent=`${a.nm} ${a.gender} · ${a.sp}`;cameraFollowAnimal=null;cameraFollowInitialized=false;
-  // Frame the selected animal closely while keeping a comfortable three-quarter view.
-  cameraFollowTarget.copy(a.m.position);
+  if(!a||!a.m)return;sel=a;a.m.visible=true;const inspectorName=document.getElementById('inspector-animal-name');if(inspectorName)inspectorName.textContent=`${a.nm} ${a.gender} · ${a.sp}`;cameraFollowAnimal=a;cameraFollowInitialized=false;
+  // Center the selected animal, then keep the same three-quarter camera offset as it moves.
+  cameraFollowTarget.set(a.m.position.x,a.m.position.y+(a.c?.sz||.5)*.8,a.m.position.z);
   ct.target.copy(cameraFollowTarget);
   const viewDir=new T.Vector3(0,.43,1).normalize();
   cam.position.copy(cameraFollowTarget).addScaledVector(viewDir,14);
@@ -1606,6 +1628,8 @@ document.getElementById('reset-entire-world')?.addEventListener('click',()=>{
   try{restartWildlife();}catch(e){console.warn('Wildlife reset:',e);}
   for(const arr of [trees,flw,ferns,crops,cropAreas,grs,sgr,branches,dens,caves,cacti]){for(const o of arr){if(o?.m)sc.remove(o.m);}arr.length=0;}
   flowerSeedBank.length=0;
+  // Rebuild the protected Day 1 starter flower population: eight of every kind.
+  for(const tp of Object.keys(FLW))for(let n=0;n<8;n++){const habitats=Object.keys(BIOME_FLOWERS).filter(b=>BIOME_FLOWERS[b].includes(tp));const biome=habitats.length?habitats[(n+Object.keys(FLW).indexOf(tp))%habitats.length]:'PLAINS';addFlower(tp,randomBiomePoint(biome));}
   try{applySeasonalChanges();}catch(e){}
   const d=document.getElementById('c-day'),t=document.getElementById('c-tim'),sea=document.getElementById('c-sea');if(d)d.textContent='1';if(t)t.textContent='08:00';if(sea)sea.textContent='Winter';
   try{localStorage.removeItem('terratown-achievements-v1');}catch(e){}
@@ -1646,6 +1670,11 @@ function applyFocusedNeedPath(a,dt){
   if(a.__focusNeed==='thirst'&&thirst>24)need='thirst';
   else if(a.__focusNeed==='hunger'&&hunger>22&&need!=='thirst')need='hunger';
   if(need!==a.__focusNeed){a.__focusNeed=need;a.__focusTarget=null;a.__focusFood=null;a.__focusWater=null;a.__focusPrey=null;}
+  if(!need&&a.sp==='Hummingbird'&&flw.length){
+    let bloom=null,bloomScore=Infinity;
+    for(const f of flw){const d=a.p.distanceToSquared(f.p),score=(Number(f.pollination??40))*0.7+d*0.035;if(d<34*34&&f.pollination<88&&score<bloomScore){bloom=f;bloomScore=score;}}
+    if(bloom){a.__pollinationFlower=bloom;a.__selfCareNeed='pollination';const d=a.p.distanceTo(bloom.p);if(d<2.8){a.tg=bloom.p.clone();a.tg.y=getY(bloom.p.x,bloom.p.z)+3.2;a.st='Hovering · restoring flower';a.moveMode='Hovering';bloom.pollination=Math.min(100,(bloom.pollination||0)+dt*5.5);bloom.pollinationClock=Math.max(0,(bloom.pollinationClock||0)-dt*1.5);}else{a.tg=bloom.p.clone();a.tg.y=getY(bloom.p.x,bloom.p.z)+3.2;a.st='Seeking under-pollinated flower';}return;}
+  }
   if(!need){a.__selfCareNeed=null;return;}
   a.__selfCareNeed=need;
   if(need==='thirst'||need==='clean'){
@@ -2273,9 +2302,17 @@ let ecologyClock=0;
 function runPlantSystem(dt){
   if(!(dt>0))return;
   for(let fi=flw.length-1;fi>=0;fi--){
-    const f=flw[fi];f.pollinationClock=(f.pollinationClock||0)+dt;
-    while(f.pollinationClock>=3){f.pollinationClock-=3;f.pollination=Math.max(0,(f.pollination??40)-1);}
-    if(f.pollination<=0){sc.remove(f.m);flw.splice(fi,1);}
+    const f=flw[fi];
+    // The first simulation day is a protected establishment period: every flower
+    // remains at exactly 40 pollination for the full day, including Day 1 winter.
+    if(day===1){f.pollination=40;f.pollinationClock=0;f.dayOneProtected=true;}
+    else{f.dayOneProtected=false;f.pollinationClock=(f.pollinationClock||0)+dt;while(f.pollinationClock>=3){f.pollinationClock-=3;f.pollination=Math.max(0,(f.pollination??40)-1);}}
+    const score=Math.max(0,Math.min(100,Number(f.pollination??40))),stress=1-Math.min(1,score/18);
+    const grey=new T.Color(0x85877f),healthyPetal=f.petalMat?.userData?.healthyColor,healthyCenter=f.centerMat?.userData?.healthyColor;
+    if(f.petalMat&&healthyPetal)f.petalMat.color.copy(grey).lerp(healthyPetal,1-stress);
+    if(f.centerMat&&healthyCenter)f.centerMat.color.copy(new T.Color(0x777970)).lerp(healthyCenter,1-stress);
+    if(f.m){const droop=stress*.34;f.m.rotation.z=Math.sin(f.t||0)*.018+droop;f.m.scale.y=1-stress*.22;}
+    if(score<=0){sc.remove(f.m);flw.splice(fi,1);}
   }
   // Floating trees are invalid ecosystem entities: remove them immediately.
   for(let ti=trees.length-1;ti>=0;ti--){const tr=trees[ti];if(!hasSolidGround(tr.p.x,tr.p.z)){sc.remove(tr.m);trees.splice(ti,1);}}
@@ -2541,7 +2578,7 @@ function emergencyAnimalMotion(dt,nowMs){
   }catch(err){console.error('Terratown frame recovery:',err)}
   // Cap drawing independently from simulation updates so lower frame targets
   // do not slow the ecosystem clock or starve animal AI.
-  if(now-lastRenderAt>=1000/targetFPS){const renderDt=Math.max(.001,(now-lastRenderAt)/1000);lastRenderAt=now;renderFrameCount++;if(now-fpsMeasureAt>=250){const elapsed=(now-fpsMeasureAt)/1000;entityFPS=entityFrameCount/elapsed;renderFPS=renderFrameCount/elapsed;frameTimes.push({t:now,fps:renderFPS});const graphCutoff=now-averageWindowSeconds*1000;while(frameTimes.length&&frameTimes[0].t<graphCutoff)frameTimes.shift();drawFrameGraph(now);if(fpsEl&&fpsEnabled)fpsEl.textContent=`Entity ${entityFPS.toFixed(1)} FPS\nRender ${renderFPS.toFixed(1)} FPS`;if(targetAccuracyEl&&targetAccuracyEl.style.display!=='none'){const accuracy=Math.max(0,Math.min(100,100-Math.abs(renderFPS-targetFPS)/Math.max(1,targetFPS)*100));targetAccuracyEl.textContent=`🎯 ${accuracy.toFixed(0)}% · ${renderFPS.toFixed(0)}/${targetFPS}`;}fpsHistory.push({t:now,e:entityFPS,r:renderFPS});const cutoff=now-averageWindowSeconds*1000;while(fpsHistory.length&&fpsHistory[0].t<cutoff)fpsHistory.shift();if(fpsAverageEl&&fpsAverageEnabled){const avE=fpsHistory.length?fpsHistory.reduce((v,x)=>v+x.e,0)/fpsHistory.length:0,avR=fpsHistory.length?fpsHistory.reduce((v,x)=>v+x.r,0)/fpsHistory.length:0;fpsAverageEl.textContent=`${averageWindowSeconds}s average\nEntity ${avE.toFixed(1)} FPS · Render ${avR.toFixed(1)} FPS`;}entityFrameCount=0;renderFrameCount=0;fpsMeasureAt=now;}try{updateScientistCamera(renderDt);updateZoomCull(now);drawWildlifeInset(now);rd.render(sc,cam);tuneRenderBudget()}catch(err){console.error('Terratown render:',err)}}
+  if(now-lastRenderAt>=1000/targetFPS){const renderDt=Math.max(.001,(now-lastRenderAt)/1000);lastRenderAt=now;renderFrameCount++;if(now-fpsMeasureAt>=250){const elapsed=(now-fpsMeasureAt)/1000;entityFPS=entityFrameCount/elapsed;renderFPS=renderFrameCount/elapsed;frameTimes.push({t:now,fps:renderFPS});const graphCutoff=now-averageWindowSeconds*1000;while(frameTimes.length&&frameTimes[0].t<graphCutoff)frameTimes.shift();drawFrameGraph(now);if(fpsEl&&fpsEnabled)fpsEl.textContent=`Entity ${entityFPS.toFixed(1)} FPS\nRender ${renderFPS.toFixed(1)} FPS`;if(targetAccuracyEl&&targetAccuracyEl.style.display!=='none'){const accuracy=Math.max(0,Math.min(100,100-Math.abs(renderFPS-targetFPS)/Math.max(1,targetFPS)*100));targetAccuracyEl.textContent=`🎯 ${accuracy.toFixed(0)}% · ${renderFPS.toFixed(0)}/${targetFPS}`;}fpsHistory.push({t:now,e:entityFPS,r:renderFPS});const cutoff=now-averageWindowSeconds*1000;while(fpsHistory.length&&fpsHistory[0].t<cutoff)fpsHistory.shift();if(fpsAverageEl&&fpsAverageEnabled){const avE=fpsHistory.length?fpsHistory.reduce((v,x)=>v+x.e,0)/fpsHistory.length:0,avR=fpsHistory.length?fpsHistory.reduce((v,x)=>v+x.r,0)/fpsHistory.length:0;fpsAverageEl.textContent=`${averageWindowSeconds}s average\nEntity ${avE.toFixed(1)} FPS · Render ${avR.toFixed(1)} FPS`;}entityFrameCount=0;renderFrameCount=0;fpsMeasureAt=now;}try{if(cameraFollowAnimal&&anm.includes(cameraFollowAnimal)&&cameraFollowAnimal.m)updateAnimalCamera(renderDt);else updateScientistCamera(renderDt);updateZoomCull(now);drawWildlifeInset(now);rd.render(sc,cam);tuneRenderBudget()}catch(err){console.error('Terratown render:',err)}}
   if(!window.__terratownReady){window.__terratownReady=true;setLoad(100,'Terratown is alive!');requestAnimationFrame(()=>document.getElementById('terr-loading')?.classList.add('done'));}
 })();
 </script></body></html>
