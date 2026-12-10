@@ -78,7 +78,7 @@ input[type=range]{accent-color:#b8f3d0} .sc,.ck{background:rgba(218,255,238,.055
    if(started)return;started=true;play.disabled=true;play.textContent='⏳  PREPARING WORLD…';
    const m=Math.max(1,Math.min(12,Number(get('ts-month')?.value||1)));
    const cfg={month:m,season:[3,3,3,0,0,0,1,1,1,2,2,2][m-1],tempOffsetF:Number(get('ts-temp')?.value??0),speed:Number(get('ts-speed')?.value??1),flowers:Number(get('ts-flowers')?.value??8),crops:Number(get('ts-crops')?.value??5),trees:Number(get('ts-trees')?.value??58),passives:Number(get('ts-passives')?.value??8),predators:Number(get('ts-predators')?.value??8),aggression:Number(get('ts-aggression')?.value??100),sunFrequency:Number(get('ts-sunfreq')?.value??100),precipFrequency:Number(get('ts-precipfreq')?.value??100),cloudFrequency:Number(get('ts-cloudfreq')?.value??100),fogFrequency:Number(get('ts-fogfreq')?.value??100)};
-   if(menu)menu.style.display='none';if(loading){loading.style.display='grid';loading.style.pointerEvents='auto';}
+   if(menu)menu.style.display='none';if(loading){loading.classList.remove('done');loading.style.display='grid';loading.style.opacity='1';loading.style.visibility='visible';loading.style.pointerEvents='auto';const bar=get('tl-bar'),pct=get('tl-percent'),status=get('tl-status');if(bar)bar.style.width='0%';if(pct)pct.textContent='0%';if(status)status.textContent='Preparing your world…';}
    resolve(cfg);
   },{once:true});
  });
